@@ -64,7 +64,16 @@
     opts.forEach((opt) => {
       const b = document.createElement("button");
       b.className = "option";
-      b.textContent = opt.label;
+      const label = document.createElement("span");
+      label.className = "opt-label";
+      label.textContent = opt.label;
+      b.appendChild(label);
+      if (opt.note) {
+        const note = document.createElement("small");
+        note.className = "opt-note";
+        note.textContent = opt.note;
+        b.appendChild(note);
+      }
       b.onclick = () => {
         if (maxPick === 1) {
           picked = [opt];

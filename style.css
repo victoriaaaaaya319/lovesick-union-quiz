@@ -167,17 +167,19 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
   font-weight: 700;
   font-family: inherit;
   color: inherit;
-  text-align: left;
+  text-align: center;
   cursor: pointer;
   transition: all 0.15s;
 }
+.opt-label { display: block; }
+.opt-note { display: block; font-size: 13px; font-weight: 500; opacity: 0.7; margin-top: 2px; }
 .option:hover { border-color: var(--magenta); }
 .option.picked {
   border-color: var(--neon-dark);
   background: var(--neon);
   color: var(--neon-dark);
 }
-.option.picked::after { content: " ✓"; }
+.option.picked .opt-label::after { content: " ✓"; }
 
 .progress { height: 10px; background: #fff; border: 2px solid var(--purple); border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
 #progress-bar { height: 100%; width: 0; background: var(--magenta); transition: width 0.3s; }
