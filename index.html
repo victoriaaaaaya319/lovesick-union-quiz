@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20261221d" />
 </head>
 <body>
   <div class="bg-words" aria-hidden="true">
@@ -40,16 +40,18 @@
 
     <!-- 結果畫面 -->
     <section id="screen-result" class="screen">
-      <p class="eyebrow result-eyebrow">今年聖誕節與你度過的是</p>
       <div id="r-heart" class="photo photo-empty" aria-label="照片準備中"><span>💖</span></div>
       <img id="r-photo" class="photo" alt="" hidden />
-      <h2 id="r-name" class="neon result-name"></h2>
-      <p id="r-message" class="result-message"></p>
-      <p id="r-tag" class="tag"></p>
-      <p id="r-desc"></p>
-      <div id="r-media" class="media"></div>
-      <a id="r-download" class="btn primary" download>⬇ 下載語音祝福</a>
-      <button id="btn-restart" class="btn link">再測一次</button>
+      <div class="result-panel">
+        <p class="eyebrow result-eyebrow">今年聖誕節與你度過的是</p>
+        <h2 id="r-name" class="neon result-name"></h2>
+        <p id="r-message" class="result-message"></p>
+        <p id="r-tag" class="tag"></p>
+        <p id="r-desc"></p>
+        <div id="r-media" class="media"></div>
+        <a id="r-download" class="btn primary" download>⬇ 下載語音祝福</a>
+      </div>
+      <button id="btn-restart" class="btn link restart-light">再測一次</button>
     </section>
   </main>
 
@@ -62,7 +64,7 @@
     </div>
   </div>
 
-  <script src="quiz-data.js"></script>
-  <script src="app.js"></script>
+  <script src="quiz-data.js?v=20261221d"></script>
+  <script src="app.js?v=20261221d"></script>
 </body>
 </html>

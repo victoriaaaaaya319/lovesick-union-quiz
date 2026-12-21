@@ -70,13 +70,16 @@ body {
   z-index: 1;
   width: 100%;
   max-width: 440px;
+  text-align: center;
+}
+/* 白色卡片外觀：一般畫面套在整張卡片，結果頁只套在下半部 */
+.card:not(.bare), .result-panel {
   background: linear-gradient(180deg, #ffffff 0%, var(--blush) 100%);
   border: 6px solid rgba(255, 255, 255, 0.85);
   outline: 3px solid var(--purple);
   border-radius: 28px;
   padding: 32px 24px 24px;
   box-shadow: 0 20px 50px rgba(120, 0, 100, 0.35);
-  text-align: center;
 }
 
 .screen { display: none; }
@@ -208,10 +211,10 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
   aspect-ratio: 1 / 1;
   object-fit: cover;
   margin: 10px auto 6px;
-  border-radius: 24px;
+  border-radius: 50%;
   border: 5px solid #fff;
-  outline: 3px solid var(--magenta);
-  box-shadow: 0 10px 24px rgba(200, 0, 150, 0.3);
+  /* 外圈桃紅框用 box-shadow 做，舊版 Safari 的 outline 不會跟著變圓 */
+  box-shadow: 0 0 0 3px var(--magenta), 0 10px 24px rgba(200, 0, 150, 0.3);
 }
 
 .result-message {
@@ -231,3 +234,9 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
   font-size: 64px;
 }
 .photo-empty span { filter: drop-shadow(0 8px 10px rgba(200, 0, 150, 0.35)); }
+
+/* 結果頁：標語與照片直接放在桃紅背景上 */
+.card.bare .photo { position: relative; z-index: 2; margin-top: 8px; margin-bottom: -44px; }
+.result-panel { padding-top: 56px; }
+.btn.restart-light { color: #fff; text-shadow: 0 1px 2px rgba(80, 0, 80, 0.5); }
+.btn.restart-light:hover { color: #fff; text-decoration: underline; }

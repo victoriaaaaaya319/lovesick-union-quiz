@@ -16,6 +16,7 @@
   function show(screenId) {
     document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
     $(screenId).classList.add("active");
+    document.querySelector(".card").classList.toggle("bare", screenId === "screen-result");
     window.scrollTo(0, 0);
   }
 
