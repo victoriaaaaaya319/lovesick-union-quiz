@@ -1,7 +1,17 @@
 (function () {
   const quiz = window.QUIZ;
   const $ = (id) => document.getElementById(id);
-  let answers = []; // 每題選到的 type 陣列，例如 [["yu","ko"], ["gu"], ...]
+  let answers = []; // 每題選到的選項物件陣列
+  let orders = [];  // 每題選項的顯示順序（打亂後固定，回上一題時順序不變）
+
+  function shuffled(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
 
   function show(screenId) {
     document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
@@ -13,11 +23,18 @@
     answers.length < quiz.questions.length ? renderQuestion() : renderResult();
   }
 
+  function popup(text, then) {
+    $("popup-text").textContent = text;
+    $("popup").hidden = false;
+    $("popup-ok").onclick = () => { $("popup").hidden = true; then(); };
+  }
+
   function renderQuestion() {
     const i = answers.length;
     const q = quiz.questions[i];
     const maxPick = q.maxPick || 1;
-    const picked = [];
+    const opts = orders[i];
+    let picked = [];
 
     $("q-count").textContent = `Q${i + 1} / ${quiz.questions.length}`;
     $("progress-bar").style.width = `${(i / quiz.questions.length) * 100}%`;
@@ -28,55 +45,78 @@
     const btnNext = $("btn-next");
     btnNext.hidden = maxPick === 1;
     btnNext.disabled = true;
-    btnNext.onclick = () => { answers.push(picked.map((o) => o.type)); next(); };
+    btnNext.textContent = i === quiz.questions.length - 1 ? "看結果 ♥" : "下一題 →";
+    btnNext.onclick = () => {
+      answers.push(picked);
+      const p = picked.find((o) => o.popup);
+      p ? popup(p.popup, next) : next();
+    };
 
     const box = $("q-options");
     box.innerHTML = "";
-    q.options.forEach((opt) => {
+    const buttons = new Map();
+
+    function refresh() {
+      buttons.forEach((b, o) => b.classList.toggle("picked", picked.includes(o)));
+      btnNext.disabled = picked.length === 0;
+    }
+
+    opts.forEach((opt) => {
       const b = document.createElement("button");
       b.className = "option";
       b.textContent = opt.label;
       b.onclick = () => {
         if (maxPick === 1) {
-          b.classList.add("picked");
-          answers.push([opt.type]);
+          picked = [opt];
+          refresh();
+          answers.push(picked);
           setTimeout(next, 220);
           return;
         }
-        // 複選：再點一次取消；已選滿就把最早選的換掉
-        const at = picked.indexOf(opt);
-        if (at >= 0) {
-          picked.splice(at, 1);
-          b.classList.remove("picked");
+        if (picked.includes(opt)) {
+          picked = picked.filter((o) => o !== opt); // 再點一次取消
+        } else if (opt.exclusive) {
+          picked = [opt]; // 「全選」「都沒看過」：只留它自己
         } else {
-          if (picked.length >= maxPick) {
-            const old = picked.shift();
-            box.children[q.options.indexOf(old)].classList.remove("picked");
-          }
+          picked = picked.filter((o) => !o.exclusive);
+          if (picked.length >= maxPick) picked.shift(); // 選滿就換掉最早選的
           picked.push(opt);
-          b.classList.add("picked");
         }
-        btnNext.disabled = picked.length === 0;
+        refresh();
       };
+      buttons.set(opt, b);
       box.appendChild(b);
     });
     show("screen-question");
   }
 
+  function scoreOf(opt, q) {
+    if (opt.selectAll) {
+      // 等於選了這題所有一般選項
+      return q.options.filter((o) => !o.selectAll && !o.exclusive).flatMap((o) => o.types || []);
+    }
+    return opt.types || [];
+  }
+
   function pickResult() {
-    const count = {};
-    answers.flat().forEach((t) => (count[t] = (count[t] || 0) + 1));
-    // 平手時取 results 裡先出現的
-    return Object.keys(quiz.results).reduce((best, key) =>
-      (count[key] || 0) > (count[best] || 0) ? key : best
+    const score = {};
+    Object.keys(quiz.results).forEach((k) => (score[k] = 0));
+    answers.forEach((opts, i) =>
+      opts.forEach((o) => scoreOf(o, quiz.questions[i]).forEach((t) => score[t]++))
     );
+    const top = Math.max(...Object.values(score));
+    const winners = Object.keys(score).filter((k) => score[k] === top);
+    console.log("分數", score); // 方便測試時看分數
+    return winners[Math.floor(Math.random() * winners.length)];
   }
 
   function renderResult() {
     const r = quiz.results[pickResult()];
-    $("r-tag").textContent = r.tag;
     $("r-name").textContent = r.name;
-    $("r-desc").textContent = r.desc;
+    $("r-tag").textContent = r.tag || "";
+    $("r-tag").hidden = !r.tag;
+    $("r-desc").textContent = r.desc || "";
+    $("r-desc").hidden = !r.desc;
 
     const tag = r.media.type === "video" ? "video" : "audio";
     const el = document.createElement(tag);
@@ -91,19 +131,24 @@
     dl.setAttribute("download", r.media.src.split("/").pop());
     dl.textContent = tag === "video" ? "⬇ 下載祝福影片" : "⬇ 下載語音祝福";
 
+    $("progress-bar").style.width = "100%";
     show("screen-result");
     el.play().catch(() => {}); // 瀏覽器擋自動播放時就讓使用者自己按
   }
 
-  // 標題在「！」後面斷行
-  quiz.title.split(/(?<=！)/).forEach((part, k) => {
+  // 標題裡的 \n 就是換行
+  quiz.title.split("\n").forEach((part, k) => {
     if (k) $("quiz-title").appendChild(document.createElement("br"));
     $("quiz-title").appendChild(document.createTextNode(part));
   });
   $("quiz-subtitle").textContent = quiz.subtitle;
-  document.title = quiz.title;
+  document.title = quiz.title.replace("\n", "");
 
-  $("btn-start").onclick = () => { answers = []; renderQuestion(); };
+  $("btn-start").onclick = () => {
+    answers = [];
+    orders = quiz.questions.map((q) => (q.shuffle ? shuffled(q.options) : q.options));
+    renderQuestion();
+  };
   $("btn-back").onclick = () => { answers.pop(); renderQuestion(); };
   $("btn-restart").onclick = () => {
     const m = $("r-media").firstChild;

@@ -12,11 +12,12 @@
 
 ## 怎麼換成自己的內容
 
-1. 把錄好的檔案放進 `media/`，直接用同檔名覆蓋最省事：`angel-yu.mp3`（余品潔）、`angel-gu.mp3`（顧軒）、`angel-ko.mp3`（柯念萱）、`angel-chuang.mp3`（莊庭瑜）
+1. 把錄好的檔案放進 `media/`，直接用同檔名覆蓋最省事：`angel-yu.mp3`（余品潔）、`angel-gu.mp3`（顧軒）、`angel-ko.mp3`（柯念萱）、`angel-wu.mp3`（吳明倫）、`angel-chuang.mp3`（莊庭瑜）
 2. 在 `quiz-data.js` 的 `results` 裡改 `media`：
    - 錄音：`{ type: "audio", src: "media/檔名.mp3" }`
    - 影片：`{ type: "video", src: "media/檔名.mp4" }`
-3. 計分方式：每個選項有一個 `type`，最後選最多次的 `type` 就是結果。題目加上 `maxPick: 2` 就是可複選 2 個。
+3. 計分方式：每個選項的 `types` 列出要加分的行動員，選到就各加 1 分，最高分的就是結果（同分隨機挑一位）。其他設定（複選、全選、彈跳視窗）說明寫在 `quiz-data.js` 最上面。
+4. 選項文字前面有「（待填）」的，是還沒拿到內容的地方，直接換掉文字即可。
 
 > 檔案大小提醒：GitHub 單檔上限 100 MB，建議每支影片壓在 20 MB 以內，手機開起來比較快。
 

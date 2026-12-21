@@ -2,52 +2,78 @@
 //  測驗內容設定檔：之後改題目、改結果，只要改這個檔案就好
 // ============================================================
 //
-//  questions：題目。每個選項的 type 對應下面 results 的 key，
-//             最後被選最多次的 type 就是測驗結果（平手時取 results 裡先出現的）。
-//             題目加上 maxPick: 2 就變成「最多可選 2 個」的複選題，每個選到的選項各算 1 分。
-//  results：  結果。media.type 可以是 "audio" 或 "video"，
-//             media.src 放 media 資料夾裡的檔名。
+//  計分方式：每個選項有 types（對應下面 results 的 key），選到就幫那幾位各加 1 分，
+//           最後最高分的行動員就是結果；同分時從最高分的人裡隨機挑一位。
+//
+//  題目設定：
+//    maxPick: 3      → 可複選，最多 3 個
+//    shuffle: true   → 每次進來選項順序打亂（避免大家發現「第一個都是余品潔」）
+//  選項設定：
+//    selectAll: true → 「全選」選項：等於把其他一般選項都選起來
+//    exclusive: true → 選了它就不能再選別的（例如「都沒看過」）
+//    popup: "..."    → 選了它，按下一步時會跳出這段話
+//
+//  「（待填）」開頭的是試算表裡還沒填的部分，拿到內容後直接取代掉即可。
 
 window.QUIZ = {
-  title: "工友限定！找到你的專屬天使",
-  subtitle: "回答 4 個問題，收下一段專屬於你的行動員語音祝福",
+  title: "看看誰最適合\n與你一起度過聖誕節",
+  subtitle: "回答 5 個問題，收下一段專屬於你的行動員語音祝福",
 
   questions: [
     {
-      text: "今年你最喜歡的表演是？",
-      maxPick: 2,
+      text: "冷冷的寒冬早晨，本來想在被子裡再賴床一下\n這時，有一個聲音將你喚醒……\n你覺得這個聲音是什麼樣的？",
+      shuffle: true,
       options: [
-        { label: "樓上的好人", type: "yu" },
-        { label: "家族排列", type: "gu" },
-        { label: "草草戲劇節《第二幕》", type: "ko" },
-        { label: "可愛的人們", type: "chuang" },
+        { label: "如雷貫耳的聲音（隔壁街都聽得到）", types: ["yu"] },
+        { label: "（待填）顧軒的聲音特質", types: ["gu"] },
+        { label: "（待填）柯念萱的聲音特質", types: ["ko"] },
+        { label: "（待填）吳明倫的聲音特質", types: ["wu"] },
+        { label: "（待填）莊庭瑜的聲音特質", types: ["chuang"] },
       ],
     },
     {
-      text: "今天醒來，你希望是什麼樣的聲音呼喚你？",
+      text: "醒來後，你發現今天是聖誕節\n你想要去哪裡、怎麼樣度過這一天呢？",
+      shuffle: true,
       options: [
-        { label: "大聲到隔壁街都聽得到的", type: "yu" },
-        { label: "溫柔堅定的聲音", type: "gu" },
-        { label: "變化多端的聲音", type: "ko" },
-        { label: "接地氣的吆喝聲", type: "chuang" },
+        { label: "（待填）余品潔假日喜歡做的事", types: ["yu"] },
+        { label: "（待填）顧軒假日喜歡做的事", types: ["gu"] },
+        { label: "（待填）柯念萱假日喜歡做的事", types: ["ko"] },
+        { label: "待在家中安靜的閱讀、書寫", types: ["wu"] },
+        { label: "（待填）莊庭瑜假日喜歡做的事", types: ["chuang"] },
       ],
     },
     {
-      text: "失戀的那天晚上，你希望朋友怎麼陪你？",
+      text: "這一天的行程，都有一位你最親近的夥伴陪伴你\n你希望這位夥伴可以怎麼陪伴你呢？",
+      shuffle: true,
       options: [
-        { label: "拉你去 KTV 吼到破音", type: "yu" },
-        { label: "靜靜坐在旁邊，說一句「我在」", type: "gu" },
-        { label: "每五分鐘換一種方式逗你笑", type: "ko" },
-        { label: "帶你去夜市從頭吃到尾", type: "chuang" },
+        { label: "（待填）余品潔：安靜，還是一直講話？", types: ["yu"] },
+        { label: "（待填）顧軒：安靜，還是一直講話？", types: ["gu"] },
+        { label: "（待填）柯念萱：安靜，還是一直講話？", types: ["ko"] },
+        { label: "（待填）吳明倫：安靜，還是一直講話？", types: ["wu"] },
+        { label: "（待填）莊庭瑜：安靜，還是一直講話？", types: ["chuang"] },
       ],
     },
     {
-      text: "癡情工會要辦活動，你最想負責？",
+      text: "到了傍晚，肚子有點餓了\n你今晚想要吃什麼呢？",
+      shuffle: true,
       options: [
-        { label: "拿麥克風上台炒熱全場", type: "yu" },
-        { label: "在後台穩穩撐住所有人", type: "gu" },
-        { label: "缺什麼角色就客串什麼", type: "ko" },
-        { label: "在門口招呼大家、發零食", type: "chuang" },
+        { label: "（待填）余品潔愛吃的晚餐", types: ["yu"] },
+        { label: "（待填）顧軒愛吃的晚餐", types: ["gu"] },
+        { label: "（待填）柯念萱愛吃的晚餐", types: ["ko"] },
+        { label: "（待填）吳明倫愛吃的晚餐", types: ["wu"] },
+        { label: "（待填）莊庭瑜愛吃的晚餐", types: ["chuang"] },
+      ],
+    },
+    {
+      text: "回顧今年，你今年最喜歡哪幾部阮劇團的作品呢？",
+      maxPick: 3,
+      options: [
+        { label: "樓上的好人", types: ["yu", "gu", "ko"] },
+        { label: "家族排列", types: ["yu", "gu", "chuang"] },
+        { label: "草草戲劇節第二幕", types: ["yu", "gu", "chuang"] },
+        { label: "可愛的好人", types: [] }, // （待填）出場行動員
+        { label: "小孩子才做選擇，我都愛啦", selectAll: true, exclusive: true },
+        { label: "都沒看過", types: [], exclusive: true, popup: "明年我們會盯著你買票" },
       ],
     },
   ],
@@ -55,26 +81,27 @@ window.QUIZ = {
   results: {
     yu: {
       name: "余品潔",
-      tag: "元氣擴音天使",
-      desc: "你需要一點大聲的能量！用響亮到隔壁街都聽得到的祝福，把你從低潮裡喊醒。",
+      desc: "",
       media: { type: "audio", src: "media/angel-yu.mp3" },
     },
     gu: {
       name: "顧軒",
-      tag: "溫柔守護天使",
-      desc: "你值得被好好接住。用溫柔又堅定的聲音告訴你：慢慢來，沒關係。",
+      desc: "",
       media: { type: "audio", src: "media/angel-gu.mp3" },
     },
     ko: {
       name: "柯念萱",
-      tag: "百變驚喜天使",
-      desc: "你的日子需要一點驚喜！變化多端的聲音，讓每一天都有新的劇情。",
+      desc: "",
       media: { type: "audio", src: "media/angel-ko.mp3" },
+    },
+    wu: {
+      name: "吳明倫",
+      desc: "",
+      media: { type: "audio", src: "media/angel-wu.mp3" },
     },
     chuang: {
       name: "莊庭瑜",
-      tag: "接地氣應援天使",
-      desc: "最實在的陪伴就是最好的陪伴。一聲接地氣的吆喝，替你把力氣補回來。",
+      desc: "",
       media: { type: "audio", src: "media/angel-chuang.mp3" },
     },
   },
