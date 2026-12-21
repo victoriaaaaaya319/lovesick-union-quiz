@@ -122,6 +122,17 @@
   function renderResult() {
     const r = quiz.results[pickResult()];
     $("r-name").textContent = r.name;
+
+    // 有照片就顯示照片，照片還沒放或讀不到就顯示愛心
+    const photo = $("r-photo");
+    photo.hidden = true;
+    $("r-heart").hidden = false;
+    if (r.photo) {
+      photo.onload = () => { photo.hidden = false; $("r-heart").hidden = true; };
+      photo.onerror = () => { photo.hidden = true; $("r-heart").hidden = false; };
+      photo.alt = r.name;
+      photo.src = r.photo;
+    }
     $("r-tag").textContent = r.tag || "";
     $("r-tag").hidden = !r.tag;
     $("r-desc").textContent = r.desc || "";
@@ -151,6 +162,8 @@
     $("quiz-title").appendChild(document.createTextNode(part));
   });
   $("quiz-subtitle").textContent = quiz.subtitle;
+  $("r-message").textContent = quiz.resultMessage || "";
+  $("r-message").hidden = !quiz.resultMessage;
   document.title = quiz.title.replace("\n", "");
 
   $("btn-start").onclick = () => {

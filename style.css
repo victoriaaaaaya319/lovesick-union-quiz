@@ -95,7 +95,7 @@ body {
 }
 
 .eyebrow {
-  font-family: "Righteous", sans-serif;
+  font-family: "Righteous", "BodyFont", sans-serif;
   color: var(--purple);
   letter-spacing: 2px;
   font-size: 14px;
@@ -198,3 +198,36 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 
 .media { margin-top: 18px; }
 .media audio, .media video { width: 100%; border-radius: 14px; }
+
+/* 結果頁：行動員照片 */
+.result-eyebrow { font-size: 16px; font-weight: 700; letter-spacing: 1px; }
+.photo {
+  display: block;
+  width: 72%;
+  max-width: 260px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  margin: 10px auto 6px;
+  border-radius: 24px;
+  border: 5px solid #fff;
+  outline: 3px solid var(--magenta);
+  box-shadow: 0 10px 24px rgba(200, 0, 150, 0.3);
+}
+
+.result-message {
+  margin: 10px 4px 0;
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-line;
+  color: var(--ink);
+}
+
+/* 還沒放照片時的空框 */
+.photo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(45deg, #ffe3f5 0 14px, #ffd0ee 14px 28px);
+  font-size: 64px;
+}
+.photo-empty span { filter: drop-shadow(0 8px 10px rgba(200, 0, 150, 0.35)); }

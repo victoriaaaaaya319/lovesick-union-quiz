@@ -19,6 +19,8 @@
 window.QUIZ = {
   title: "看看誰最適合\n與你一起度過聖誕節",
   subtitle: "回答 5 個問題，收下一段專屬於你的行動員語音祝福",
+  // 結果頁每個人都會看到的一段話（顯示在名字下面）
+  resultMessage: "很高興今年阮劇團癡情工會能與你相遇，\n祝你聖誕快樂、新年快樂、天天都快樂！",
 
   questions: [
     {
@@ -83,26 +85,31 @@ window.QUIZ = {
     yu: {
       name: "余品潔",
       desc: "",
+      photo: "photos/yu.jpg",
       media: { type: "audio", src: "media/angel-yu.mp3" },
     },
     gu: {
       name: "顧軒",
       desc: "",
+      photo: "photos/gu.jpg",
       media: { type: "audio", src: "media/angel-gu.mp3" },
     },
     ko: {
       name: "柯念萱",
       desc: "",
+      photo: "photos/ko.jpg",
       media: { type: "audio", src: "media/angel-ko.mp3" },
     },
     wu: {
       name: "吳明倫",
       desc: "",
+      photo: "photos/wu.jpg",
       media: { type: "audio", src: "media/angel-wu.mp3" },
     },
     chuang: {
       name: "莊庭瑜",
       desc: "",
+      photo: "photos/chuang.jpg",
       media: { type: "audio", src: "media/angel-chuang.mp3" },
     },
   },
