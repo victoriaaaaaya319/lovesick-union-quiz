@@ -48,7 +48,7 @@
 
   // 過場動畫：文字一行一行出現，播完或點一下畫面就進題目
   function playIntro([{ theme, lines }, ...rest], then) {
-    const START = theme === "plan" ? 50 : 400; // 第一行多久後出現（行事曆版字先出來）
+    const START = theme === "plan" ? 50 : 400; // 第一行多久後出現（笑臉版字先出來）
     const LINE_GAP = 1360; // 每行間隔（毫秒）
     const HOLD = 1760;     // 最後一行出現後停留多久
     const box = $("intro");
@@ -237,6 +237,21 @@
     });
     $("r-name").textContent = r.name;
 
+    // 名字下面先放行動員專屬小語，再放統一的 CTA；[ ] 包起來的部分（顏文字）不拆行
+    const msg = $("r-message");
+    const text = r.message || "";
+    $("r-cta").textContent = quiz.resultMessage || "";
+    $("r-cta").hidden = !quiz.resultMessage;
+    msg.innerHTML = "";
+    msg.hidden = !text;
+    text.split(/(\[[^\]]*\])/).forEach((part) => {
+      const span = document.createElement("span");
+      const whole = part.startsWith("[");
+      span.textContent = whole ? part.slice(1, -1) : part;
+      if (whole) span.className = /[ωˇ°ﾟ︿]/.test(part) ? "nowrap kaomoji" : "nowrap";
+      msg.appendChild(span);
+    });
+
     // 有照片就顯示照片，照片還沒放或讀不到就顯示愛心
     const photo = $("r-photo");
     photo.hidden = true;
@@ -318,8 +333,9 @@
     $("btn-start").appendChild(span);
   }
   $("stats-note").hidden = !quiz.statsUrl;
-  $("r-message").textContent = quiz.resultMessage || "";
-  $("r-message").hidden = !quiz.resultMessage;
+  $("r-renew").textContent = quiz.renew.label;
+  if (quiz.renew.url) $("r-renew").href = quiz.renew.url;
+  $("r-renew").hidden = !quiz.renew.url && location.hostname.endsWith("github.io");
   document.title = quiz.title.replace("\n", "");
 
   $("btn-start").onclick = () => {

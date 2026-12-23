@@ -13,12 +13,12 @@
 /* 字型：由 tools/make-fonts.py 產生 */
 @font-face {
   font-family: "BodyFont"; /* 思源黑體 Noto Sans Mono CJK TC */
-  src: url("fonts/body.woff2?v=2") format("woff2");
+  src: url("fonts/body.woff2?v=4") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "TitleFont"; /* 源柔ゴシック／GenJyuuGothic Monospace Heavy */
-  src: url("fonts/title.woff2?v=2") format("woff2");
+  src: url("fonts/title.woff2?v=4") format("woff2");
   font-weight: 900;
   font-display: swap;
 }
@@ -246,11 +246,10 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 }
 .option:hover { border-color: var(--magenta); }
 .option.picked {
-  border-color: var(--neon-dark);
-  background: var(--neon);
-  color: var(--neon-dark);
+  border-color: var(--magenta);
+  background: #ffb8ef;
 }
-.option.picked .opt-key { background: var(--neon-dark); color: #fff; font-size: 0; }
+.option.picked .opt-key { background: var(--magenta); color: #fff; font-size: 0; }
 .option.picked .opt-key::after { content: "✓"; font-size: 15px; }
 
 .progress { height: 10px; background: #fff; border: 2px solid var(--purple); border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
@@ -295,6 +294,11 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
   overflow-wrap: anywhere;
   color: var(--ink);
 }
+/* 行動員專屬小語：紫色粗體；長句照一般方式換行，各行長度盡量平均 */
+.result-message.personal { color: #6414d7; font-weight: 700; word-break: normal; text-wrap: balance; }
+.result-message.personal + .result-message { margin-top: 16px; }
+.result-message .nowrap { white-space: nowrap; }
+.result-message .kaomoji { font-family: "Segoe UI", system-ui, sans-serif; } /* 顏文字用系統字型，符號才不會散開 */
 
 /* 還沒放照片時的空框 */
 .photo-empty {
@@ -346,19 +350,11 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 @keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes intro-out { from { opacity: 1; } to { opacity: 0; } }
 
-/* 清晨版：橘紅 → 粉 → 青 → 藍紫的漸層，白字加柔和的深藍陰影 */
-.intro.dawn {
-  background: linear-gradient(180deg,
-    #fd3d0c 0%, #fd6229 7%, #fea577 16%, #fbbba6 21%, #e6ccc0 26%, #c6d8d1 30%, #a2e1da 35%,
-    #48e9df 45%, #02e6e1 54%, #00d5ee 69%, #49c8f5 78%, #89c1fc 88%, #b7befe 100%);
-}
+/* 清晨版：紫色漸層（主色 #6414d7），白字 */
+.intro.dawn { background: linear-gradient(180deg, #3a0a86 0%, #6414d7 48%, #a45cf5 100%); }
 .intro.dawn .intro-lines p, .intro.dawn .intro-skip {
   color: #fff;
-  /* 由近到遠疊幾層深藍陰影：字看得清楚，邊緣是柔的 */
-  text-shadow:
-    0 0 2px rgba(20, 48, 127, 0.85),
-    0 1px 5px rgba(20, 48, 127, 0.75),
-    0 2px 12px rgba(20, 48, 127, 0.6);
+  text-shadow: 0 2px 10px rgba(35, 0, 90, 0.55); /* 柔柔的深紫陰影 */
 }
 .intro.dawn .intro-lines p { letter-spacing: 1px; }
 
@@ -385,13 +381,13 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 
 .intro-skip { position: absolute; bottom: 24px; margin: 0; font-size: 13px; color: #3f6f98; }
 
-/* 耶誕版：深綠夜色、燈串、耶誕樹 */
+/* 耶誕版：螢光綠底、黑字、燈串、耶誕樹 */
 .intro.xmas {
-  background: radial-gradient(circle at 50% 62%, #2f8f5b 0%, #12573a 45%, #0a3526 100%);
-  color: #fff3c9;
+  background: #19fa14;
+  color: #000;
 }
-.intro.xmas .intro-lines p:last-child { color: #ffd84d; font-size: clamp(24px, 7.4vw, 38px); }
-.intro.xmas .intro-skip { color: #cfe9d9; }
+.intro.xmas .intro-lines p:last-child { font-size: clamp(24px, 7.4vw, 38px); }
+.intro.xmas .intro-skip { color: #000; }
 .intro-lights { display: none; }
 .intro.xmas .intro-lights {
   display: block;
@@ -417,27 +413,27 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 .intro.xmas.gift .intro-lines p:last-child { font-size: clamp(20px, 6vw, 32px); }
 .intro.swap .intro-lines, .intro.swap .intro-art { opacity: 0; transition: opacity 0.24s; }
 /* 出現「你可以決定…」時：禮物搖一搖、發光 */
-.intro.gift.wake .present { animation: shake 0.4s ease 2; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
+.intro.gift.wake .present { animation: shake 0.4s ease 2; filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.95)); }
 @keyframes present-in { from { opacity: 0; transform: translateY(-40px) scale(0.6); } 70% { transform: translateY(0) scale(1.1); } to { opacity: 1; transform: none; } }
 @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 /* 出現「今天是耶誕節」時：樹彈一下、發光 */
-.intro.xmas.wake .tree { animation: tree-pop 0.56s ease; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
+.intro.xmas.wake .tree { animation: tree-pop 0.56s ease; filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.95)); }
 @keyframes tree-pop { 40% { transform: scale(1.18); } 70% { transform: scale(0.96); } }
 
-/* 行事曆版：淺粉底、紫字 */
+/* 笑臉版：淺粉底、紫字 */
 .intro.plan { background: var(--blush); color: var(--purple-dark); }
 .intro.plan .intro-plan { display: block; }
 .intro.plan .intro-lines p:last-child { color: var(--purple); font-size: clamp(22px, 6.6vw, 34px); }
 .intro.plan .intro-skip { color: #7a4f8a; }
-.calendar { display: inline-block; font-size: clamp(100px, 30vw, 150px); line-height: 1; }
-/* 字先出來，行事曆等最後一行出現後才掉下來 */
-.intro.plan:not(.wake) .calendar { opacity: 0; }
-.intro.plan.wake .calendar { animation: present-in 0.56s ease 0.3s both; }
+.smile { display: inline-block; font-size: clamp(100px, 30vw, 150px); line-height: 1; }
+/* 字先出來，笑臉等最後一行出現後才掉下來 */
+.intro.plan:not(.wake) .smile { opacity: 0; }
+.intro.plan.wake .smile { animation: present-in 0.56s ease 0.3s both; }
 
 /* 手機設定「減少動態效果」的人：不晃動，文字照樣出現 */
 @media (prefers-reduced-motion: reduce) {
   .bed, .zzz, .intro.wake .bed { animation: none; }
-  .intro.xmas .intro-lights, .tree, .intro.xmas.wake .tree, .present, .intro.gift.wake .present, .calendar, .intro.plan.wake .calendar { animation: none; }
+  .intro.xmas .intro-lights, .tree, .intro.xmas.wake .tree, .present, .intro.gift.wake .present, .smile, .intro.plan.wake .smile { animation: none; }
 }
 
 /* ============ 金屬框的星芒反光 ============ */
@@ -502,3 +498,6 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 
 /* 開始頁：匿名統計的告知 */
 .stats-note { margin: 14px 0 0; font-size: 12px; color: #7a4f8a; }
+
+/* 結果頁：續約按鈕，桃紅色跟下載按鈕區分 */
+.btn.renew { margin-top: 14px; background: var(--magenta); color: #fff; box-shadow: 0 5px 0 #b3008f; }

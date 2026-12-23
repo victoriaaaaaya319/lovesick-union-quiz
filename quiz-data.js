@@ -10,7 +10,7 @@
 //    tieBreaker: true → 決勝題：平常不計分，只有前面題目同分時才拿來比
 //    shuffle: true   → 每次進來選項順序打亂（避免大家發現「第一個都是余品潔」）
 //    intro: {...}    → 進這一題之前的過場動畫，lines 一行一行出現；整段刪掉就沒有過場
-//                      theme："dawn" 清晨漸層＋睡覺的人、"xmas" 耶誕樹＋燈串、"gift" 禮物＋燈串、"plan" 淺粉底＋行事曆
+//                      theme："dawn" 紫色漸層＋睡覺的人、"xmas" 耶誕樹＋燈串、"gift" 禮物＋燈串、"plan" 淺粉底＋笑臉
 //                      要連播好幾段就寫成 [{...}, {...}]
 //  選項設定：
 //    label 裡的 \n    → 在那裡換行
@@ -21,14 +21,17 @@
 //    note: "..."     → 小字補充說明；有（括號）的接在大字後面，沒括號的放在大字下一行
 
 window.QUIZ = {
-  title: "耶誕節最適合\n工友的是 ──？",
-  subtitle: "merry x'mas~lonely lonely x'mas？\nNo！阮劇團的行動員們來陪你度過\n5題交換你的專屬語音(｡･∀･)ﾉﾞ",
+  title: "工友的耶誕節\n最佳陪伴是他？",
+  subtitle: "Merry Xmas~\nLonely Lonely Xmas？\nNo！阮劇團的行動員們來陪你度過\n5題交換你的專屬語音(｡･∀･)ﾉﾞ",
   // 開始按鈕上的字
   startButton: "測測你的專屬癡情陪伴💜",
   // 匿名統計：貼上 Apps Script 部署後的網址（https://script.google.com/macros/s/.../exec）；留空就不統計
   statsUrl: "",
-  // 結果頁每個人都會看到的一段話（顯示在名字下面）
+  // 結果頁統一的 CTA：每個人都看得到，放在行動員專屬小語（下面 results 裡的 message）後面
+  // message 裡用 [ ] 包起來的部分不會被拆成兩行（顏文字用），畫面上不會出現 [ ]
   resultMessage: "噓~這些語音訊息是專屬真金工友的，別外傳囉\n未來還想要獲得這些酷東東\n2027癡情工會等你入會",
+  // 結果頁最下面的續約按鈕；url 還沒填時線上不會出現這顆按鈕，只有在自己電腦預覽才看得到
+  renew: { label: "2027 立即續約真金工友", url: "" },
 
   questions: [
     {
@@ -105,32 +108,37 @@ window.QUIZ = {
       name: "余品潔",
       desc: "",
       photo: "photos/yu.jpg",
+      message: "耶誕老公公還在轉機中，\n品潔的耶誕禮物將於 12／25 更新，\n再請稍等[(。•́︿•̀。)]",
       media: { type: "audio", src: "media/angel-yu.mp3?v=5" },
       // 有這行就不開放下載，下載按鈕會換成這句話；正式錄音來了把這行刪掉即可
-      noDownload: "耶誕老公公還在轉機中，\n品潔的耶誕禮物將於 12／25 更新，\n再請稍等(。•́︿•̀。)",
+      noDownload: "請工友耐心等候",
     },
     gu: {
       name: "顧軒",
       desc: "",
       photo: "photos/gu.jpg",
+      message: "顧軒想與你分享過往都如何過這[美好ㄉ]耶誕節行程 murmur [( •̀ ω •́ )✧]\n那你呢？你的美好一日會怎麼規劃呢？",
       media: { type: "audio", src: "media/angel-gu.m4a" },
     },
     ko: {
       name: "柯念萱",
       desc: "",
       photo: "photos/ko.jpg",
+      message: "念萱想與你分享一些對於[耶誕節萬歲]之人的感受 murmur [(●ˇ∀ˇ●)]\n你又會如何度過這一天呢？",
       media: { type: "audio", src: "media/angel-ko.m4a" },
     },
     wu: {
       name: "吳明倫",
       desc: "",
       photo: "photos/wu.jpg",
+      message: "無情的考試機器明倫想跟你分享近期牢咧[(tiâu-leh)]的新事物 murmur，可能還有一點外語補習環節 🤏\n歡迎回傳你的跟念，讓明倫老師聽聽[(oﾟvﾟ)ノ]",
       media: { type: "audio", src: "media/angel-wu.m4a" },
     },
     chuang: {
       name: "莊庭瑜",
       desc: "",
       photo: "photos/chuang.jpg",
+      message: "庭瑜想與你分享一個關於「童年時期的[小小庭瑜」]的小小秘密 murmur[╰(*°▽°*)╯]\n那你呢？有沒有類似的小祕密ㄋ？[歡迎跟我們分享]",
       media: { type: "audio", src: "media/angel-chuang.m4a" },
     },
   },
