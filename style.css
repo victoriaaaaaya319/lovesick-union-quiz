@@ -164,31 +164,48 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 .options { display: grid; gap: 10px; grid-auto-rows: 1fr; }
 .option {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  min-height: 82px; /* 兩行字的高度，讓每一題的框也一樣大 */
+  gap: 10px;
+  min-height: 56px; /* 都是一行字時的高度；有兩行字的題目會整題一起變高 */
+  line-height: 1.4;
   border: 3px solid var(--pink);
   background: #fff;
   border-radius: 16px;
-  padding: 13px 16px;
+  padding: 8px 16px;
   font-size: 16px;
   font-weight: 700;
   font-family: inherit;
   color: inherit;
-  text-align: center;
+  text-align: left;
   cursor: pointer;
   transition: all 0.15s;
 }
-.opt-label { display: block; }
-.opt-note { display: block; font-size: 13px; font-weight: 500; opacity: 0.7; margin-top: 2px; }
+.opt-key {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--blush);
+  color: var(--purple);
+  font-size: 15px;
+  line-height: 28px;
+  text-align: center;
+}
+/* inline-block：跟大字同一行，放不下就整段換行，不會從中間斷開 */
+.opt-note { display: inline-block; font-size: 13px; font-weight: 500; opacity: 0.7; }
+@media (max-width: 480px) {
+  .option { padding: 8px 12px; gap: 8px; font-size: 15px; }
+  .opt-key { width: 24px; height: 24px; line-height: 24px; font-size: 13px; }
+  .opt-note { font-size: 12px; }
+}
 .option:hover { border-color: var(--magenta); }
 .option.picked {
   border-color: var(--neon-dark);
   background: var(--neon);
   color: var(--neon-dark);
 }
-.option.picked .opt-label::after { content: " ✓"; }
+.option.picked .opt-key { background: var(--neon-dark); color: #fff; font-size: 0; }
+.option.picked .opt-key::after { content: "✓"; font-size: 15px; }
 
 .progress { height: 10px; background: #fff; border: 2px solid var(--purple); border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
 #progress-bar { height: 100%; width: 0; background: var(--magenta); transition: width 0.3s; }
@@ -257,4 +274,99 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
   font-size: 15px;
   font-weight: 700;
   line-height: 1.6;
+}
+
+/* ============ 過場動畫 ============ */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 24px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eef9ff 0%, #c9e9fb 55%, #9fd0ef 100%);
+  color: #1d4a73;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  animation: intro-in 0.5s ease both;
+}
+.intro.leaving { animation: intro-out 0.6s ease both; pointer-events: none; }
+@keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-out { from { opacity: 1; } to { opacity: 0; } }
+
+#intro-snow span {
+  position: absolute;
+  top: -48px;
+  animation: snow linear infinite;
+}
+@keyframes snow {
+  from { transform: translate(0, 0) rotate(0); }
+  50% { transform: translate(24px, 55vh) rotate(180deg); }
+  to { transform: translate(0, 112vh) rotate(360deg); }
+}
+
+.intro-lines { position: relative; }
+.intro-lines p {
+  margin: 0 0 14px;
+  font-size: clamp(18px, 5.2vw, 26px);
+  font-weight: 700;
+  line-height: 1.6;
+  animation: line-in 0.9s ease both;
+}
+@keyframes line-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.intro-art { display: none; }
+.intro.snow .intro-bed, .intro.xmas .intro-tree { display: block; }
+.intro-bed { position: relative; font-size: clamp(88px, 26vw, 128px); line-height: 1; }
+.bed { display: inline-block; animation: breathe 2.4s ease-in-out infinite; }
+.zzz { position: absolute; top: -0.25em; right: -0.35em; font-size: 0.42em; animation: bob 2.4s ease-in-out infinite; transition: opacity 0.3s; }
+@keyframes breathe { 50% { transform: scale(1.04); } }
+/* 最後一行出現時：被叫醒，床抖一下、💤 消失 */
+.intro.wake .bed { animation: shake 0.5s ease 2; }
+.intro.wake .zzz { opacity: 0; }
+@keyframes shake { 20%, 60% { transform: rotate(-6deg); } 40%, 80% { transform: rotate(6deg); } }
+
+.intro-skip { position: absolute; bottom: 24px; margin: 0; font-size: 13px; color: #3f6f98; }
+
+/* 聖誕版：深綠夜色、燈串、聖誕樹 */
+.intro.xmas {
+  background: radial-gradient(circle at 50% 62%, #2f8f5b 0%, #12573a 45%, #0a3526 100%);
+  color: #fff3c9;
+}
+.intro.xmas .intro-lines p:last-child { color: #ffd84d; font-size: clamp(24px, 7.4vw, 38px); }
+.intro.xmas .intro-skip { color: #cfe9d9; }
+.intro-lights { display: none; }
+.intro.xmas .intro-lights {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  border-top: 6px solid #c8102e;
+  background:
+    radial-gradient(circle at 20px 20px, #ff5a6e 0 8px, rgba(255, 90, 110, 0.35) 9px 13px, transparent 14px),
+    radial-gradient(circle at 60px 26px, #ffd84d 0 8px, rgba(255, 216, 77, 0.35) 9px 13px, transparent 14px),
+    radial-gradient(circle at 100px 20px, #7fe0ff 0 8px, rgba(127, 224, 255, 0.35) 9px 13px, transparent 14px);
+  background-size: 120px 46px;
+  animation: twinkle 1.2s ease-in-out infinite;
+}
+@keyframes twinkle { 50% { filter: brightness(1.5); opacity: 0.65; } }
+.intro-tree { position: relative; white-space: nowrap; line-height: 1; }
+.tree { display: inline-block; font-size: clamp(120px, 36vw, 180px); transform-origin: 50% 100%; animation: sway 3s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+/* 出現「今天是聖誕節」時：樹彈一下、發光 */
+.intro.xmas.wake .tree { animation: pop 0.7s ease; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
+@keyframes pop { 40% { transform: scale(1.18); } 70% { transform: scale(0.96); } }
+
+/* 手機設定「減少動態效果」的人：不飄雪、不晃動，文字照樣出現 */
+@media (prefers-reduced-motion: reduce) {
+  #intro-snow span { top: auto; bottom: var(--y, 60%); animation: none; }
+  .bed, .zzz, .intro.wake .bed { animation: none; }
+  .intro.xmas .intro-lights, .tree, .intro.xmas.wake .tree { animation: none; }
 }

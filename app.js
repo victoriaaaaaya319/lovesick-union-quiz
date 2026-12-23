@@ -2,6 +2,8 @@
   const quiz = window.QUIZ;
   const $ = (id) => document.getElementById(id);
   let answers = []; // 每題選到的選項物件陣列
+  let played = new Set(); // 這一輪播過過場的題目
+  let hideTimer;
   let orders = [];  // 每題選項的顯示順序（打亂後固定，回上一題時順序不變）
 
   function shuffled(arr) {
@@ -21,7 +23,65 @@
   }
 
   function next() {
-    answers.length < quiz.questions.length ? renderQuestion() : renderResult();
+    const i = answers.length;
+    if (i >= quiz.questions.length) return renderResult();
+    const { intro } = quiz.questions[i];
+    if (!intro || played.has(i)) return renderQuestion(); // 按上一題再回來時不重播
+    played.add(i);
+    playIntro(intro, renderQuestion);
+  }
+
+  // 過場動畫：文字一行一行出現，播完或點一下畫面就進題目
+  function playIntro({ theme, lines }, then) {
+    const LINE_GAP = 1700; // 每行間隔（毫秒）
+    const HOLD = 2200;     // 最後一行出現後停留多久
+    const box = $("intro");
+    const startedAt = Date.now();
+    let done = false;
+
+    $("intro-lines").innerHTML = "";
+    lines.forEach((text, i) => {
+      const p = document.createElement("p");
+      p.textContent = text;
+      p.style.animationDelay = `${500 + i * LINE_GAP}ms`;
+      $("intro-lines").appendChild(p);
+    });
+    $("intro-snow").innerHTML = "";
+    for (let i = 0; i < (theme === "snow" ? 22 : 0); i++) { // 只有下雪版會飄雪
+      const s = document.createElement("span");
+      const time = 5 + Math.random() * 6;
+      s.textContent = "❄️";
+      s.style.left = `${Math.random() * 100}%`;
+      s.style.setProperty("--y", `${Math.random() * 100}%`); // 減少動態效果時的固定位置
+      s.style.fontSize = `${14 + Math.random() * 22}px`;
+      s.style.opacity = 0.45 + Math.random() * 0.55;
+      s.style.animationDuration = `${time}s`;
+      s.style.animationDelay = `${-Math.random() * time}s`; // 負值：一開場就滿天雪
+      $("intro-snow").appendChild(s);
+    }
+
+    clearTimeout(hideTimer); // 上一段過場還在淡出時，別讓它把這一段關掉
+    box.className = `intro ${theme}`;
+    box.hidden = false;
+    box.focus();
+
+    const lastLineAt = 500 + (lines.length - 1) * LINE_GAP;
+    const wakeTimer = setTimeout(() => box.classList.add("wake"), lastLineAt);
+    const endTimer = setTimeout(finish, lastLineAt + HOLD);
+
+    function finish() {
+      if (done) return;
+      done = true;
+      clearTimeout(wakeTimer);
+      clearTimeout(endTimer);
+      then(); // 先在底下換成題目，再讓過場畫面淡出
+      box.classList.add("leaving");
+      hideTimer = setTimeout(() => { box.hidden = true; }, 600);
+    }
+    // 剛開始的 0.5 秒不接受跳過，避免連點按鈕就直接略過
+    const skip = () => { if (Date.now() - startedAt > 500) finish(); };
+    box.onclick = skip;
+    box.onkeydown = (e) => { if (["Enter", " ", "Escape"].includes(e.key)) { e.preventDefault(); skip(); } };
   }
 
   function popup(text, then) {
@@ -62,21 +122,29 @@
       btnNext.disabled = picked.length === 0;
     }
 
-    opts.forEach((opt) => {
+    opts.forEach((opt, n) => {
       const b = document.createElement("button");
       b.className = "option";
+      // A、B、C… 照畫面上的順序編，不是固定對應某位行動員
+      const key = document.createElement("span");
+      key.className = "opt-key";
+      key.textContent = String.fromCharCode(65 + n);
+      b.appendChild(key);
+      const body = document.createElement("span");
+      b.appendChild(body);
       const label = document.createElement("span");
       label.className = "opt-label";
       label.textContent = opt.label;
-      b.appendChild(label);
+      body.appendChild(label);
       if (opt.note) {
         const note = document.createElement("small");
         note.className = "opt-note";
         note.textContent = opt.note;
-        b.appendChild(note);
+        body.appendChild(note);
       }
       b.onclick = () => {
         if (maxPick === 1) {
+          if (picked.length) return; // 連點兩下只算一次
           picked = [opt];
           refresh();
           answers.push(picked);
@@ -182,7 +250,8 @@
   $("btn-start").onclick = () => {
     answers = [];
     orders = quiz.questions.map((q) => (q.shuffle ? shuffled(q.options) : q.options));
-    renderQuestion();
+    played = new Set();
+    next();
   };
   $("btn-back").onclick = () => { answers.pop(); renderQuestion(); };
   $("btn-restart").onclick = () => {
