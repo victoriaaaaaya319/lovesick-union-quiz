@@ -109,14 +109,20 @@
   }
 
   function pickResult() {
-    const score = {};
-    Object.keys(quiz.results).forEach((k) => (score[k] = 0));
-    answers.forEach((opts, i) =>
-      opts.forEach((o) => scoreOf(o, quiz.questions[i]).forEach((t) => score[t]++))
-    );
-    const top = Math.max(...Object.values(score));
-    const winners = Object.keys(score).filter((k) => score[k] === top);
-    console.log("分數", score); // 方便測試時看分數
+    const score = {}; // 一般題目的分數
+    const tie = {};   // 決勝題的分數，只有同分時才看
+    Object.keys(quiz.results).forEach((k) => (score[k] = tie[k] = 0));
+    answers.forEach((opts, i) => {
+      const q = quiz.questions[i];
+      const target = q.tieBreaker ? tie : score;
+      opts.forEach((o) => scoreOf(o, q).forEach((t) => target[t]++));
+    });
+    const best = (keys, pts) => {
+      const top = Math.max(...keys.map((k) => pts[k]));
+      return keys.filter((k) => pts[k] === top);
+    };
+    const winners = best(best(Object.keys(score), score), tie);
+    console.log("分數", score, "決勝題", tie); // 方便測試時看分數
     return winners[Math.floor(Math.random() * winners.length)];
   }
 
