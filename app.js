@@ -138,7 +138,7 @@
       body.appendChild(label);
       if (opt.note) {
         const note = document.createElement("small");
-        note.className = "opt-note";
+        note.className = opt.note.startsWith("（") ? "opt-note" : "opt-note below";
         note.textContent = opt.note;
         body.appendChild(note);
       }

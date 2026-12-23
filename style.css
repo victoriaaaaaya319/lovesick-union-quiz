@@ -193,6 +193,8 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 }
 /* inline-block：跟大字同一行，放不下就整段換行，不會從中間斷開 */
 .opt-note { display: inline-block; font-size: 13px; font-weight: 500; opacity: 0.7; }
+.opt-label { white-space: pre-line; }
+.opt-note.below { display: block; }
 @media (max-width: 480px) {
   .option { padding: 8px 12px; gap: 8px; font-size: 15px; }
   .opt-key { width: 24px; height: 24px; line-height: 24px; font-size: 13px; }

@@ -12,10 +12,11 @@
 //    intro: {...}    → 進這一題之前的過場動畫，lines 一行一行出現；整段刪掉就沒有過場
 //                      theme："snow" 淺藍下雪＋床、"xmas" 聖誕樹＋燈串
 //  選項設定：
+//    label 裡的 \n    → 在那裡換行
 //    selectAll: true → 「全選」選項：等於把其他一般選項都選起來
 //    exclusive: true → 選了它就不能再選別的（例如「都沒看過」）
 //    popup: "..."    → 選了它，按下一步時會跳出這段話
-//    note: "..."     → 接在選項後面的小字補充說明（放不下時整段換到下一行）
+//    note: "..."     → 小字補充說明；有（括號）的接在大字後面，沒括號的放在大字下一行
 
 window.QUIZ = {
   title: "看看誰最適合\n與你一起度過聖誕節",
@@ -59,8 +60,8 @@ window.QUIZ = {
       shuffle: true,
       options: [
         { label: "一同快樂外出採買聖誕大餐或曬曬太陽", types: ["yu"] },
-        { label: "漫無目的的外出散步", note: "（做什麼不在意，只要一起度過就好）", types: ["gu"] },
-        { label: "放鬆多重奏，遊樂園、溫泉、SPA全部來一輪！", types: ["ko"] },
+        { label: "漫無目的的外出散步", note: "做什麼不在意，只要一起度過就好", types: ["gu"] },
+        { label: "放鬆多重奏", note: "遊樂園、溫泉、SPA全部來一輪！", types: ["ko"] },
         { label: "待在家中安靜的閱讀、書寫、戳羊毛氈", types: ["wu"] },
         { label: "一同漫步在充滿聖誕氛圍與美麗聖誕燈飾的街頭", types: ["chuang"] },
       ],
@@ -69,11 +70,11 @@ window.QUIZ = {
       text: "到了傍晚，終於來到了重頭戲\n── 重要的聖誕節大餐\n你想要吃什麼呢？",
       shuffle: true,
       options: [
-        { label: "不確定有什麼，只要跟對方一起吃飯都是美味料理", types: ["yu"] },
+        { label: "不確定有什麼\n只要跟對方一起吃飯都是美味料理", types: ["yu"] },
         { label: "用料豐盛、滋味滿分的美味排餐", types: ["gu"] },
         { label: "充滿耶誕氣息的限定珍奶特調", types: ["ko"] },
-        { label: "蔥油餅先點起來！酥酥脆脆的澱粉快樂，剩下的讓對方發揮！", types: ["wu"] },
-        { label: "熱氣裊裊升起、暖光微醺，一起享受熱騰騰的火鍋大餐", types: ["chuang"] },
+        { label: "蔥油餅先點起來！\n酥酥脆脆的澱粉快樂，剩下的讓對方發揮！", types: ["wu"] },
+        { label: "熱氣裊裊升起、暖光微醺\n一起享受熱騰騰的火鍋大餐", types: ["chuang"] },
       ],
     },
     {
@@ -85,6 +86,7 @@ window.QUIZ = {
         { label: "家族排列", types: ["yu", "gu", "chuang"] },
         { label: "草草戲劇節 第二幕 ACT II", types: ["yu", "gu", "wu", "chuang"] },
         { label: "ONE NIGHT 如夢幻泡影", types: ["gu"] },
+        { label: "金大班的最後一夜", types: ["yu", "gu", "wu"] }, // 編劇：明倫；演出：顧軒、品潔
         { label: "小孩子才做選擇，我都愛啦", selectAll: true, exclusive: true },
         { label: "都沒看過", types: [], exclusive: true, popup: "明年我們會盯著你買票" },
       ],
