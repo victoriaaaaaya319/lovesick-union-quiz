@@ -160,8 +160,14 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 .btn.link { background: none; color: #9a6aa8; font-weight: 500; font-size: 15px; }
 .btn.link:hover { color: var(--ink); }
 
-.options { display: grid; gap: 10px; }
+/* 1fr：同一題的選項框都跟最高的那個一樣高 */
+.options { display: grid; gap: 10px; grid-auto-rows: 1fr; }
 .option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 82px; /* 兩行字的高度，讓每一題的框也一樣大 */
   border: 3px solid var(--pink);
   background: #fff;
   border-radius: 16px;

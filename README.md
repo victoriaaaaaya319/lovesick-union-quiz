@@ -12,7 +12,7 @@
 
 ## 怎麼換成自己的內容
 
-1. 把錄好的檔案放進 `media/`，直接用同檔名覆蓋最省事：`angel-yu.mp3`（余品潔）、`angel-gu.mp3`（顧軒）、`angel-ko.mp3`（柯念萱）、`angel-wu.mp3`（吳明倫）、`angel-chuang.mp3`（莊庭瑜）
+1. 把錄好的檔案放進 `media/`，直接用同檔名覆蓋最省事：`angel-yu.mp3`（余品潔）、`angel-gu.m4a`（顧軒）、`angel-ko.m4a`（柯念萱）、`angel-wu.m4a`（吳明倫）、`angel-chuang.m4a`（莊庭瑜）
 2. 在 `quiz-data.js` 的 `results` 裡改 `media`：
    - 錄音：`{ type: "audio", src: "media/檔名.mp3" }`
    - 影片：`{ type: "video", src: "media/檔名.mp4" }`
