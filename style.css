@@ -266,6 +266,7 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 
 /* 不開放下載時，取代下載按鈕的文字 */
 .no-download {
+  white-space: pre-line;
   margin: 16px 0 0;
   padding: 13px 16px;
   border: 2px dashed var(--pink);

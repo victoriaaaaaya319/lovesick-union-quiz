@@ -229,7 +229,7 @@
 
     const dl = $("r-download");
     dl.href = r.media.src;
-    dl.setAttribute("download", r.media.src.split("/").pop());
+    dl.setAttribute("download", r.media.src.split("/").pop().split("?")[0]);
     dl.textContent = tag === "video" ? "⬇ 下載祝福影片" : "⬇ 下載語音祝福";
 
     $("progress-bar").style.width = "100%";
