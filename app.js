@@ -34,8 +34,9 @@
 
   // 過場動畫：文字一行一行出現，播完或點一下畫面就進題目
   function playIntro([{ theme, lines }, ...rest], then) {
-    const LINE_GAP = 1700; // 每行間隔（毫秒）
-    const HOLD = 2200;     // 最後一行出現後停留多久
+    const START = theme === "plan" ? 50 : 400; // 第一行多久後出現（行事曆版字先出來）
+    const LINE_GAP = 1360; // 每行間隔（毫秒）
+    const HOLD = 1760;     // 最後一行出現後停留多久
     const box = $("intro");
     const startedAt = Date.now();
     let done = false;
@@ -44,7 +45,7 @@
     lines.forEach((text, i) => {
       const p = document.createElement("p");
       p.textContent = text;
-      p.style.animationDelay = `${500 + i * LINE_GAP}ms`;
+      p.style.animationDelay = `${START + i * LINE_GAP}ms`;
       $("intro-lines").appendChild(p);
     });
 
@@ -53,7 +54,7 @@
     box.hidden = false;
     box.focus();
 
-    const lastLineAt = 500 + (lines.length - 1) * LINE_GAP;
+    const lastLineAt = START + (lines.length - 1) * LINE_GAP;
     const wakeTimer = setTimeout(() => box.classList.add("wake"), lastLineAt);
     const endTimer = setTimeout(finish, lastLineAt + HOLD);
 
@@ -64,12 +65,12 @@
       clearTimeout(endTimer);
       if (rest.length) { // 還有下一段：背景不動，字和圖淡出後接著播
         box.classList.add("swap");
-        setTimeout(() => playIntro(rest, then), 350);
+        setTimeout(() => playIntro(rest, then), 280);
         return;
       }
       then(); // 先在底下換成題目，再讓過場畫面淡出
       box.classList.add("leaving");
-      hideTimer = setTimeout(() => { box.hidden = true; }, 600);
+      hideTimer = setTimeout(() => { box.hidden = true; }, 480);
     }
     // 剛開始的 0.5 秒不接受跳過，避免連點按鈕就直接略過
     const skip = () => { if (Date.now() - startedAt > 500) finish(); };

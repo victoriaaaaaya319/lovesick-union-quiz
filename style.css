@@ -338,9 +338,9 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
   text-align: center;
   cursor: pointer;
   outline: none;
-  animation: intro-in 0.5s ease both;
+  animation: intro-in 0.4s ease both;
 }
-.intro.leaving { animation: intro-out 0.6s ease both; pointer-events: none; }
+.intro.leaving { animation: intro-out 0.48s ease both; pointer-events: none; }
 @keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes intro-out { from { opacity: 1; } to { opacity: 0; } }
 
@@ -366,18 +366,18 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
   font-size: clamp(18px, 5.2vw, 26px);
   font-weight: 700;
   line-height: 1.6;
-  animation: line-in 0.9s ease both;
+  animation: line-in 0.72s ease both;
 }
 @keyframes line-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .intro-art { display: none; }
 .intro.dawn .intro-bed, .intro.xmas .intro-tree { display: block; }
 .intro-bed { position: relative; font-size: clamp(88px, 26vw, 128px); line-height: 1; }
-.bed { display: inline-block; animation: breathe 2.4s ease-in-out infinite; }
-.zzz { position: absolute; top: -0.25em; right: -0.35em; font-size: 0.42em; animation: bob 2.4s ease-in-out infinite; transition: opacity 0.3s; }
+.bed { display: inline-block; animation: breathe 1.92s ease-in-out infinite; }
+.zzz { position: absolute; top: -0.25em; right: -0.35em; font-size: 0.42em; animation: bob 1.92s ease-in-out infinite; transition: opacity 0.24s; }
 @keyframes breathe { 50% { transform: scale(1.04); } }
 /* 最後一行出現時：被叫醒，床抖一下、💤 消失 */
-.intro.wake .bed { animation: shake 0.5s ease 2; }
+.intro.wake .bed { animation: shake 0.4s ease 2; }
 .intro.wake .zzz { opacity: 0; }
 @keyframes shake { 20%, 60% { transform: rotate(-6deg); } 40%, 80% { transform: rotate(6deg); } }
 
@@ -404,22 +404,22 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
     radial-gradient(circle at 60px 26px, #ffd84d 0 8px, rgba(255, 216, 77, 0.35) 9px 13px, transparent 14px),
     radial-gradient(circle at 100px 20px, #7fe0ff 0 8px, rgba(127, 224, 255, 0.35) 9px 13px, transparent 14px);
   background-size: 120px 46px;
-  animation: twinkle 1.2s ease-in-out infinite;
+  animation: twinkle 0.96s ease-in-out infinite;
 }
 @keyframes twinkle { 50% { filter: brightness(1.5); opacity: 0.65; } }
 .intro-tree { position: relative; white-space: nowrap; line-height: 1; }
-.tree { display: inline-block; font-size: clamp(120px, 36vw, 180px); transform-origin: 50% 100%; animation: sway 3s ease-in-out infinite; }
+.tree { display: inline-block; font-size: clamp(120px, 36vw, 180px); transform-origin: 50% 100%; animation: sway 2.4s ease-in-out infinite; }
 .intro.gift .intro-tree { display: none; }
 .intro.gift .intro-gift { display: block; }
-.present { display: inline-block; font-size: clamp(100px, 30vw, 150px); line-height: 1; animation: present-in 0.7s ease both; }
+.present { display: inline-block; font-size: clamp(100px, 30vw, 150px); line-height: 1; animation: present-in 0.56s ease both; }
 .intro.xmas.gift .intro-lines p:last-child { font-size: clamp(20px, 6vw, 32px); }
-.intro.swap .intro-lines, .intro.swap .intro-art { opacity: 0; transition: opacity 0.3s; }
+.intro.swap .intro-lines, .intro.swap .intro-art { opacity: 0; transition: opacity 0.24s; }
 /* 出現「你可以決定…」時：禮物搖一搖、發光 */
-.intro.gift.wake .present { animation: shake 0.5s ease 2; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
+.intro.gift.wake .present { animation: shake 0.4s ease 2; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
 @keyframes present-in { from { opacity: 0; transform: translateY(-40px) scale(0.6); } 70% { transform: translateY(0) scale(1.1); } to { opacity: 1; transform: none; } }
 @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 /* 出現「今天是聖誕節」時：樹彈一下、發光 */
-.intro.xmas.wake .tree { animation: tree-pop 0.7s ease; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
+.intro.xmas.wake .tree { animation: tree-pop 0.56s ease; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
 @keyframes tree-pop { 40% { transform: scale(1.18); } 70% { transform: scale(0.96); } }
 
 /* 行事曆版：淺粉底、紫字 */
@@ -427,8 +427,10 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 .intro.plan .intro-plan { display: block; }
 .intro.plan .intro-lines p:last-child { color: var(--purple); font-size: clamp(22px, 6.6vw, 34px); }
 .intro.plan .intro-skip { color: #7a4f8a; }
-.calendar { display: inline-block; font-size: clamp(100px, 30vw, 150px); line-height: 1; animation: present-in 0.7s ease both; }
-.intro.plan.wake .calendar { animation: tree-pop 0.7s ease; }
+.calendar { display: inline-block; font-size: clamp(100px, 30vw, 150px); line-height: 1; }
+/* 字先出來，行事曆等最後一行出現後才掉下來 */
+.intro.plan:not(.wake) .calendar { opacity: 0; }
+.intro.plan.wake .calendar { animation: present-in 0.56s ease 0.3s both; }
 
 /* 手機設定「減少動態效果」的人：不晃動，文字照樣出現 */
 @media (prefers-reduced-motion: reduce) {
