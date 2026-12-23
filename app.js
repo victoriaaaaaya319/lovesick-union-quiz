@@ -33,6 +33,7 @@
     document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
     $(screenId).classList.add("active");
     document.querySelector(".card").classList.toggle("bare", screenId === "screen-result");
+    document.body.classList.toggle("cover", screenId === "screen-start");
     window.scrollTo(0, 0);
   }
 
@@ -63,7 +64,7 @@
     });
 
     clearTimeout(hideTimer); // 上一段過場還在淡出時，別讓它把這一段關掉
-    box.className = theme === "gift" ? "intro xmas gift" : `intro ${theme}`; // 禮物版沿用聖誕背景
+    box.className = theme === "gift" ? "intro xmas gift" : `intro ${theme}`; // 禮物版沿用耶誕背景
     box.hidden = false;
     box.focus();
 
@@ -308,6 +309,14 @@
     $("quiz-title").appendChild(document.createTextNode(part));
   });
   $("quiz-subtitle").textContent = quiz.subtitle;
+  // 按鈕上的 emoji 另外包起來加白邊，紫色愛心在紫色按鈕上才看得到
+  for (const part of quiz.startButton.split(/(\p{Extended_Pictographic}\uFE0F?)/u)) {
+    if (!part) continue;
+    const span = document.createElement("span");
+    span.textContent = part;
+    if (/\p{Extended_Pictographic}/u.test(part)) span.className = "btn-emoji";
+    $("btn-start").appendChild(span);
+  }
   $("stats-note").hidden = !quiz.statsUrl;
   $("r-message").textContent = quiz.resultMessage || "";
   $("r-message").hidden = !quiz.resultMessage;

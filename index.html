@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261223zq" />
+  <link rel="stylesheet" href="style.css?v=20261223zw" />
 </head>
-<body>
+<body class="cover">
   <div class="bg-words" aria-hidden="true">
     <span>LOVESiCK UNION</span><span>LOVESiCK UNION</span><span>LOVESiCK UNION</span>
     <span>LOVESiCK UNION</span><span>LOVESiCK UNION</span><span>LOVESiCK UNION</span>
@@ -18,14 +18,20 @@
   <div class="float-heart h2" aria-hidden="true">💜</div>
   <div class="float-heart h3" aria-hidden="true">💖</div>
 
+  <!-- 只在封面出現的裝飾 -->
+  <img class="deco deco-shen" src="images/deco-shen.webp" alt="" />
+  <img class="deco deco-ruan" src="images/deco-ruan.webp" alt="" />
+  <img class="deco deco-heart" src="images/deco-heart.webp" alt="" />
+  <img class="deco deco-hearts" src="images/deco-hearts.webp" alt="" />
+
   <main class="card">
     <span class="frame-shine" aria-hidden="true"></span>
     <!-- 開始畫面 -->
     <section id="screen-start" class="screen active">
-      <p class="eyebrow">LOVESiCK UNION</p>
+      <img class="logo" src="images/logo.webp" width="1000" height="381" alt="癡情工會" />
       <h1 id="quiz-title" class="neon"></h1>
       <p id="quiz-subtitle" class="muted"></p>
-      <button id="btn-start" class="btn primary">開始測驗 ♥</button>
+      <button id="btn-start" class="btn primary"></button>
       <p id="stats-note" class="stats-note" hidden>作答會匿名統計，不會記錄個人資料</p>
     </section>
 
@@ -46,7 +52,7 @@
       <img id="r-photo" class="photo" alt="" hidden />
       <div class="result-panel">
         <span class="frame-shine" aria-hidden="true"></span>
-        <p class="eyebrow result-eyebrow">今年聖誕節與你度過的是</p>
+        <p class="eyebrow result-eyebrow">今年耶誕節與你度過的是</p>
         <h2 id="r-name" class="neon result-name"></h2>
         <p id="r-message" class="result-message"></p>
         <p id="r-tag" class="tag"></p>
@@ -79,7 +85,7 @@
     </div>
   </div>
 
-  <script src="quiz-data.js?v=20261223zq"></script>
-  <script src="app.js?v=20261223zq"></script>
+  <script src="quiz-data.js?v=20261223zw"></script>
+  <script src="app.js?v=20261223zw"></script>
 </body>
 </html>

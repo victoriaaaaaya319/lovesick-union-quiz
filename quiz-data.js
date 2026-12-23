@@ -10,7 +10,7 @@
 //    tieBreaker: true → 決勝題：平常不計分，只有前面題目同分時才拿來比
 //    shuffle: true   → 每次進來選項順序打亂（避免大家發現「第一個都是余品潔」）
 //    intro: {...}    → 進這一題之前的過場動畫，lines 一行一行出現；整段刪掉就沒有過場
-//                      theme："dawn" 清晨漸層＋睡覺的人、"xmas" 聖誕樹＋燈串、"gift" 禮物＋燈串、"plan" 淺粉底＋行事曆
+//                      theme："dawn" 清晨漸層＋睡覺的人、"xmas" 耶誕樹＋燈串、"gift" 禮物＋燈串、"plan" 淺粉底＋行事曆
 //                      要連播好幾段就寫成 [{...}, {...}]
 //  選項設定：
 //    label 裡的 \n    → 在那裡換行
@@ -21,12 +21,14 @@
 //    note: "..."     → 小字補充說明；有（括號）的接在大字後面，沒括號的放在大字下一行
 
 window.QUIZ = {
-  title: "看看誰最適合\n與你一起度過聖誕節",
-  subtitle: "回答 5 個問題，收下一段專屬於你的行動員語音祝福",
+  title: "耶誕節最適合\n工友的是 ──？",
+  subtitle: "merry x'mas~lonely lonely x'mas？\nNo！阮劇團的行動員們來陪你度過\n5題交換你的專屬語音(｡･∀･)ﾉﾞ",
+  // 開始按鈕上的字
+  startButton: "測測你的專屬癡情陪伴💜",
   // 匿名統計：貼上 Apps Script 部署後的網址（https://script.google.com/macros/s/.../exec）；留空就不統計
   statsUrl: "",
   // 結果頁每個人都會看到的一段話（顯示在名字下面）
-  resultMessage: "很高興今年阮劇團癡情工會能與你相遇，\n祝你聖誕快樂、新年快樂、天天都快樂！",
+  resultMessage: "很高興今年阮劇團癡情工會能與你相遇，\n祝你耶誕快樂、新年快樂、天天都快樂！",
 
   questions: [
     {
@@ -46,8 +48,8 @@ window.QUIZ = {
     },
     {
       intro: [
-        { theme: "xmas", lines: ["醒來後", "你發現今天是聖誕節"] },
-        { theme: "gift", lines: ["剛剛叫你起床的聲音", "想要送你一個聖誕禮物", "「你可以決定他陪伴你的方式」"] },
+        { theme: "xmas", lines: ["醒來後", "你發現今天是耶誕節"] },
+        { theme: "gift", lines: ["剛剛叫你起床的聲音", "想要送你一個耶誕禮物", "「你可以決定他陪伴你的方式」"] },
       ],
       text: "你喜歡被怎麼樣的陪伴呢？",
       shuffle: true,
@@ -64,15 +66,15 @@ window.QUIZ = {
       text: "你想要怎麼樣度過這一天呢？",
       shuffle: true,
       options: [
-        { label: "一同快樂外出採買聖誕大餐或曬曬太陽", types: ["yu"] },
+        { label: "一同快樂外出採買耶誕大餐或曬曬太陽", types: ["yu"] },
         { label: "漫無目的的外出散步", note: "做什麼不在意，只要一起度過就好", types: ["gu"] },
         { label: "放鬆多重奏", note: "遊樂園、溫泉、SPA全部來一輪！", types: ["ko"] },
         { label: "待在家中安靜的閱讀、書寫、戳羊毛氈", types: ["wu"] },
-        { label: "一同漫步在充滿聖誕氛圍與美麗聖誕燈飾的街頭", types: ["chuang"] },
+        { label: "一同漫步在充滿耶誕氛圍與美麗耶誕燈飾的街頭", types: ["chuang"] },
       ],
     },
     {
-      text: "到了傍晚，終於來到了重頭戲\n── 重要的聖誕節大餐\n你想要吃什麼呢？",
+      text: "到了傍晚，終於來到了重頭戲\n── 重要的耶誕節大餐\n你想要吃什麼呢？",
       shuffle: true,
       options: [
         { label: "不確定有什麼\n只要跟對方一起吃飯都是美味料理", burst: ["💖", "❤️"], types: ["yu"] },
@@ -103,9 +105,9 @@ window.QUIZ = {
       name: "余品潔",
       desc: "",
       photo: "photos/yu.jpg",
-      media: { type: "audio", src: "media/angel-yu.mp3?v=4" },
+      media: { type: "audio", src: "media/angel-yu.mp3?v=5" },
       // 有這行就不開放下載，下載按鈕會換成這句話；正式錄音來了把這行刪掉即可
-      noDownload: "聖誕老公公還在轉機中，\n品潔的聖誕禮物將於 12／25 更新，\n再請稍等(。•́︿•̀。)",
+      noDownload: "耶誕老公公還在轉機中，\n品潔的耶誕禮物將於 12／25 更新，\n再請稍等(。•́︿•̀。)",
     },
     gu: {
       name: "顧軒",

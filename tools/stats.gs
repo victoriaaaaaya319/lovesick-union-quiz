@@ -1,5 +1,5 @@
 /**
- * 聖誕測驗的匿名作答統計（貼在 Google 試算表的「擴充功能 → Apps Script」）
+ * 耶誕測驗的匿名作答統計（貼在 Google 試算表的「擴充功能 → Apps Script」）
  * 第一次使用：先執行 setup，再「部署 → 新增部署作業 → 網頁應用程式」。
  * 只記作答內容，不記姓名、Email、IP。
  * @OnlyCurrentDoc

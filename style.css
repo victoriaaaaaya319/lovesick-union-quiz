@@ -13,12 +13,12 @@
 /* 字型：由 tools/make-fonts.py 產生 */
 @font-face {
   font-family: "BodyFont"; /* 思源黑體 Noto Sans Mono CJK TC */
-  src: url("fonts/body.woff2") format("woff2");
+  src: url("fonts/body.woff2?v=2") format("woff2");
   font-display: swap;
 }
 @font-face {
   font-family: "TitleFont"; /* 源柔ゴシック／GenJyuuGothic Monospace Heavy */
-  src: url("fonts/title.woff2") format("woff2");
+  src: url("fonts/title.woff2?v=2") format("woff2");
   font-weight: 900;
   font-display: swap;
 }
@@ -383,7 +383,7 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 
 .intro-skip { position: absolute; bottom: 24px; margin: 0; font-size: 13px; color: #3f6f98; }
 
-/* 聖誕版：深綠夜色、燈串、聖誕樹 */
+/* 耶誕版：深綠夜色、燈串、耶誕樹 */
 .intro.xmas {
   background: radial-gradient(circle at 50% 62%, #2f8f5b 0%, #12573a 45%, #0a3526 100%);
   color: #fff3c9;
@@ -418,7 +418,7 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 .intro.gift.wake .present { animation: shake 0.4s ease 2; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
 @keyframes present-in { from { opacity: 0; transform: translateY(-40px) scale(0.6); } 70% { transform: translateY(0) scale(1.1); } to { opacity: 1; transform: none; } }
 @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
-/* 出現「今天是聖誕節」時：樹彈一下、發光 */
+/* 出現「今天是耶誕節」時：樹彈一下、發光 */
 .intro.xmas.wake .tree { animation: tree-pop 0.56s ease; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
 @keyframes tree-pop { 40% { transform: scale(1.18); } 70% { transform: scale(0.96); } }
 
@@ -467,6 +467,35 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
   10% { opacity: 1; }
   40% { transform: translate(calc(var(--x) * 0.7), var(--up)) rotate(calc(var(--turn) * 0.5)) scale(1); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
   100% { transform: translate(var(--x), 60vh) rotate(var(--turn)) scale(1); opacity: 0.9; }
+}
+
+/* 封面：標準字跨在金屬框上緣 */
+.logo {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: calc(100% + 40px);
+  max-width: none;
+  height: auto;
+  margin: -100px -20px 6px;
+}
+.cover .card { margin-top: 56px; } /* 留給突出框外的標準字，矮螢幕才不會被切到 */
+/* 封面裝飾：封面用這組，其他頁維持原本的 emoji 愛心 */
+.deco { display: none; position: fixed; z-index: 0; pointer-events: none; }
+.cover .deco { display: block; }
+.cover .float-heart { display: none; }
+.deco-shen { top: 0; left: 9%; width: clamp(96px, 26vw, 150px); }
+.deco-ruan { top: 5%; right: 5%; width: clamp(70px, 18vw, 120px); animation: bob 3.4s ease-in-out infinite; }
+.deco-heart { bottom: 9%; right: 9%; width: clamp(70px, 19vw, 120px); animation: bob 3s ease-in-out 0.8s infinite; }
+.deco-hearts { bottom: 3%; left: 0; width: clamp(150px, 42vw, 260px); }
+
+/* 開始頁：內文照資料裡的換行 */
+#quiz-subtitle { white-space: pre-line; line-height: 1.75; margin: 0 0 18px; }
+
+.btn-emoji {
+  display: inline-block;
+  margin-left: 6px;
+  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
 }
 
 /* 開始頁：匿名統計的告知 */
