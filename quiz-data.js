@@ -27,7 +27,7 @@ window.QUIZ = {
       shuffle: true,
       options: [
         { label: "如雷貫耳的聲音", note: "（就是隔壁街都聽得到的程度）", types: ["yu"] },
-        { label: "剛起床略顯低沉但開始講一些垃圾話", types: ["gu"] },
+        { label: "剛起床略顯低沉", note: "（但開始講一些垃圾話）", types: ["gu"] },
         { label: "咬字清晰舒適且清新的嗓音", types: ["ko"] },
         { label: "沉穩安定且平和", types: ["wu"] },
         { label: "溫柔但堅定的呼喚", types: ["chuang"] },
@@ -49,7 +49,7 @@ window.QUIZ = {
       shuffle: true,
       options: [
         { label: "一同快樂外出採買聖誕大餐或曬曬太陽", types: ["yu"] },
-        { label: "漫無目的的外出散步，做什麼不在意，只要一起渡過就好", types: ["gu"] },
+        { label: "漫無目的的外出散步", note: "（做什麼不在意，只要一起度過就好）", types: ["gu"] },
         { label: "放鬆多重奏，遊樂園、溫泉、SPA全部來一輪！", types: ["ko"] },
         { label: "待在家中安靜的閱讀、書寫、戳羊毛氈", types: ["wu"] },
         { label: "一同漫步在充滿聖誕氛圍與美麗聖誕燈飾的街頭", types: ["chuang"] },
