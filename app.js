@@ -7,6 +7,19 @@
   let hideTimer;
   let orders = [];  // 每題選項的顯示順序（打亂後固定，回上一題時順序不變）
 
+  // 匿名統計：只送作答內容，送不出去也不影響測驗。在自己電腦上預覽時不送（網址加 ?stats 可強制送）
+  const statsOn = quiz.statsUrl && (location.hostname.endsWith("github.io") || location.search.includes("stats"));
+  let playId = "";
+  function track(event, data) {
+    if (!statsOn) return;
+    fetch(quiz.statsUrl, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true, // 關掉網頁也會送完
+      body: JSON.stringify({ id: playId, event, ...data }),
+    }).catch(() => {});
+  }
+
   function shuffled(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -217,6 +230,10 @@
 
   function renderResult() {
     const r = quiz.results[pickResult()];
+    track("finish", {
+      answers: answers.map((opts) => opts.map((o) => o.label.replace("\n", "，")).join(" / ")),
+      result: r.name,
+    });
     $("r-name").textContent = r.name;
 
     // 有照片就顯示照片，照片還沒放或讀不到就顯示愛心
@@ -250,6 +267,7 @@
 
     const dl = $("r-download");
     dl.href = r.media.src;
+    dl.onclick = () => track("download");
     dl.setAttribute("download", r.media.src.split("/").pop().split("?")[0]);
     dl.textContent = tag === "video" ? "⬇ 下載祝福影片" : "⬇ 下載語音祝福";
 
@@ -290,6 +308,7 @@
     $("quiz-title").appendChild(document.createTextNode(part));
   });
   $("quiz-subtitle").textContent = quiz.subtitle;
+  $("stats-note").hidden = !quiz.statsUrl;
   $("r-message").textContent = quiz.resultMessage || "";
   $("r-message").hidden = !quiz.resultMessage;
   document.title = quiz.title.replace("\n", "");
@@ -298,6 +317,8 @@
     answers = [];
     orders = quiz.questions.map((q) => (q.shuffle ? shuffled(q.options) : q.options));
     played = new Set();
+    playId = (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 18); // 每玩一次都是新的隨機編號，不能追到人
+    track("start");
     next();
   };
   $("btn-back").onclick = () => { answers.pop(); renderQuestion(); };

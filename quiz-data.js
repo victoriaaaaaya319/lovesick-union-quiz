@@ -23,6 +23,8 @@
 window.QUIZ = {
   title: "看看誰最適合\n與你一起度過聖誕節",
   subtitle: "回答 5 個問題，收下一段專屬於你的行動員語音祝福",
+  // 匿名統計：貼上 Apps Script 部署後的網址（https://script.google.com/macros/s/.../exec）；留空就不統計
+  statsUrl: "",
   // 結果頁每個人都會看到的一段話（顯示在名字下面）
   resultMessage: "很高興今年阮劇團癡情工會能與你相遇，\n祝你聖誕快樂、新年快樂、天天都快樂！",
 
@@ -81,7 +83,7 @@ window.QUIZ = {
       ],
     },
     {
-      text: "飽餐一頓後，對方跟你聊到今年最喜歡阮劇團作品\n你會選擇跟對方分享哪個作品呢？",
+      text: "飽餐一頓後，\n對方跟你聊到今年最喜歡阮劇團作品\n你會選擇跟對方分享哪個作品呢？",
       maxPick: 3,
       tieBreaker: true,
       options: [

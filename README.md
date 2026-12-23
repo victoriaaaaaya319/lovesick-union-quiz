@@ -28,6 +28,15 @@
 4. Source 選 **Deploy from a branch**，Branch 選 `main`、資料夾選 `/ (root)`，按 Save
 5. 等 1～2 分鐘，網址會是 `https://你的帳號.github.io/repository名稱/`
 
+## 作答統計（Google 試算表）
+
+匿名記錄每次作答的時間、五題選了什麼、抽到誰、有沒有按下載，不記個人資料。
+
+1. 開一份新的 Google 試算表，選「擴充功能 → Apps Script」
+2. 把 `tools/stats.gs` 的內容全部貼上並存檔，執行一次 `setup`（會要求授權）
+3. 「部署 → 新增部署作業 → 網頁應用程式」：執行身分選「我」、存取權選「所有人」
+4. 把得到的 `/exec` 網址貼到 `quiz-data.js` 的 `statsUrl`；清空就停止統計
+
 ## 本機預覽
 
 直接雙擊 `index.html` 某些瀏覽器會擋音檔，建議用：
