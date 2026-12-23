@@ -153,6 +153,12 @@
     $("r-media").innerHTML = "";
     $("r-media").appendChild(el);
 
+    // 不開放下載：按鈕換成說明文字，播放器選單裡的下載也關掉
+    $("r-nodownload").textContent = r.noDownload || "";
+    $("r-nodownload").hidden = !r.noDownload;
+    $("r-download").hidden = !!r.noDownload;
+    if (r.noDownload) el.setAttribute("controlsList", "nodownload");
+
     const dl = $("r-download");
     dl.href = r.media.src;
     dl.setAttribute("download", r.media.src.split("/").pop());

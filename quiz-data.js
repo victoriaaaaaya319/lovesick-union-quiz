@@ -87,6 +87,8 @@ window.QUIZ = {
       desc: "",
       photo: "photos/yu.jpg",
       media: { type: "audio", src: "media/angel-yu.mp3" },
+      // 有這行就不開放下載，下載按鈕會換成這句話；正式錄音來了把這行刪掉即可
+      noDownload: "不好意思，品潔還沒錄好他的聖誕祝福",
     },
     gu: {
       name: "顧軒",
