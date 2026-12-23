@@ -264,7 +264,7 @@
     const card = document.querySelector(".card");
     const frame = card.classList.contains("bare") ? document.querySelector(".result-panel") : card;
     const w = frame.clientWidth, h = frame.clientHeight;
-    const EDGE = 2; // 邊框 4px 的正中間
+    const EDGE = 3; // 邊框 6px 的正中間
     let d = Math.random() * 2 * (w + h); // 沿著框走一圈，隨機挑一個點
     let x, y;
     if (d < w) { x = d; y = -EDGE; }

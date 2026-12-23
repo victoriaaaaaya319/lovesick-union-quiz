@@ -74,29 +74,57 @@ body {
 }
 /* 白色卡片外觀：一般畫面套在整張卡片，結果頁只套在下半部 */
 .card:not(.bare), .result-panel {
-  /* 鉻金屬框：邊框是銀灰反光，內外各加一條細線做出立體感 */
+  /* 鉻金屬框：邊框是銀灰反光，圓管的明暗由下面的 ::before、::after 疊上去 */
   background:
     linear-gradient(180deg, #ffffff 0%, var(--blush) 100%) padding-box,
     conic-gradient(from 0deg,
-      #ececf1 0%, #ffffff 6%, #83808f 12%, #f8f8fb 18%, #c3c1cc 23%,
-      #ffffff 29%, #8d8a99 37%, #ffffff 43%, #b9b7c3 48%, #f3f3f7 54%,
-      #7f7c8b 62%, #ffffff 68%, #cfcdd7 73%, #ffffff 79%, #86838f 87%,
-      #ffffff 93%, #ececf1 100%) border-box;
-  border: 4px solid transparent;
-  border-radius: 14px;
-  padding: 35px 26px 28px;
+      #e4e4ea 0%, #ffffff 5%, #4a4752 9%, #0c0b10 12%, #6b6875 15%, #ffffff 19%, #b4b2be 24%,
+      #ffffff 29%, #55525e 34%, #09080c 38%, #77747f 41%, #ffffff 45%, #a3a1ad 49%, #f5f5f9 54%,
+      #45424d 59%, #0c0b10 62%, #6b6875 65%, #ffffff 69%, #bdbbc6 74%, #ffffff 79%,
+      #504d59 84%, #09080c 88%, #77747f 91%, #ffffff 95%, #e4e4ea 100%) border-box;
+  border: 6px solid transparent;
+  border-radius: 20px;
+  padding: 33px 24px 26px;
   box-shadow:
-    0 0 0 1px rgba(98, 90, 120, 0.55),
-    inset 0 0 0 1px rgba(98, 90, 120, 0.4),
     /* 上下內側陰影：讓上緣和下緣有厚度 */
     inset 0 3px 3px rgba(70, 58, 98, 0.6),
     inset 0 9px 12px -4px rgba(90, 50, 120, 0.4),
     inset 0 -3px 3px rgba(70, 58, 98, 0.6),
     inset 0 -9px 12px -4px rgba(90, 50, 120, 0.4),
-    inset 0 0 0 2px #ffffff,
     0 3px 5px rgba(60, 20, 80, 0.5),          /* 框底下貼著的陰影 */
     0 20px 50px rgba(120, 0, 100, 0.35);
 }
+
+/* 圓管感：外緣和內緣往中間漸暗，中間自然留下一道亮光 */
+.card:not(.bare)::before, .card:not(.bare)::after,
+.result-panel::before, .result-panel::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.card:not(.bare)::before, .result-panel::before { /* 內緣 */
+  inset: 0;
+  border-radius: 14px;
+  box-shadow: 0 0 2.5px 0.5px rgba(14, 10, 26, 0.9);
+}
+.card:not(.bare)::after, .result-panel::after { /* 外緣 */
+  inset: -6px;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 0 2.5px 0.5px rgba(14, 10, 26, 0.85),
+    inset -1px -1px 2px rgba(14, 10, 26, 0.45);
+}
+
+/* 金屬框正中間的柔化白線（邊框 6px，線的中心在 3px 處） */
+.frame-shine {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid #fff;
+  border-radius: 18px;
+  filter: blur(0.7px);
+  pointer-events: none;
+}
+.card.bare > .frame-shine { display: none; }
 
 .screen { display: none; }
 .screen.active { display: block; animation: pop 0.35s ease; }
