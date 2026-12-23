@@ -1,8 +1,8 @@
 /* ============ 癡情工會配色 ============ */
 :root {
-  --magenta: #ff1fd0;      /* 背景桃紅 */
+  --magenta: #ff28d7;      /* 背景桃紅 */
   --pink: #ff8ee6;         /* 淺桃紅 */
-  --blush: #ffd6f3;        /* 粉色卡片底 */
+  --blush: #ffdef9;        /* 粉色卡片底 */
   --purple: #6b3cf0;       /* 紫色強調 */
   --purple-dark: #3d1a8f;
   --neon: #4dff6a;         /* 螢光綠 */
@@ -33,7 +33,7 @@ body {
   justify-content: center;
   padding: 28px 16px;
   font-family: "BodyFont", "Microsoft JhengHei", "PingFang TC", sans-serif;
-  background: radial-gradient(circle at 50% 35%, #ffc4f2 0%, var(--pink) 30%, var(--magenta) 85%);
+  background: linear-gradient(180deg, var(--blush) 0%, var(--magenta) 100%);
   color: var(--ink);
   overflow-x: hidden;
 }
@@ -74,12 +74,28 @@ body {
 }
 /* 白色卡片外觀：一般畫面套在整張卡片，結果頁只套在下半部 */
 .card:not(.bare), .result-panel {
-  background: linear-gradient(180deg, #ffffff 0%, var(--blush) 100%);
-  border: 6px solid rgba(255, 255, 255, 0.85);
-  outline: 3px solid var(--purple);
-  border-radius: 28px;
-  padding: 32px 24px 24px;
-  box-shadow: 0 20px 50px rgba(120, 0, 100, 0.35);
+  /* 鉻金屬框：邊框是銀灰反光，內外各加一條細線做出立體感 */
+  background:
+    linear-gradient(180deg, #ffffff 0%, var(--blush) 100%) padding-box,
+    conic-gradient(from 0deg,
+      #ececf1 0%, #ffffff 6%, #83808f 12%, #f8f8fb 18%, #c3c1cc 23%,
+      #ffffff 29%, #8d8a99 37%, #ffffff 43%, #b9b7c3 48%, #f3f3f7 54%,
+      #7f7c8b 62%, #ffffff 68%, #cfcdd7 73%, #ffffff 79%, #86838f 87%,
+      #ffffff 93%, #ececf1 100%) border-box;
+  border: 4px solid transparent;
+  border-radius: 14px;
+  padding: 35px 26px 28px;
+  box-shadow:
+    0 0 0 1px rgba(98, 90, 120, 0.55),
+    inset 0 0 0 1px rgba(98, 90, 120, 0.4),
+    /* 上下內側陰影：讓上緣和下緣有厚度 */
+    inset 0 3px 3px rgba(70, 58, 98, 0.6),
+    inset 0 9px 12px -4px rgba(90, 50, 120, 0.4),
+    inset 0 -3px 3px rgba(70, 58, 98, 0.6),
+    inset 0 -9px 12px -4px rgba(90, 50, 120, 0.4),
+    inset 0 0 0 2px #ffffff,
+    0 3px 5px rgba(60, 20, 80, 0.5),          /* 框底下貼著的陰影 */
+    0 20px 50px rgba(120, 0, 100, 0.35);
 }
 
 .screen { display: none; }
@@ -364,8 +380,8 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 .tree { display: inline-block; font-size: clamp(120px, 36vw, 180px); transform-origin: 50% 100%; animation: sway 3s ease-in-out infinite; }
 @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 /* 出現「今天是聖誕節」時：樹彈一下、發光 */
-.intro.xmas.wake .tree { animation: pop 0.7s ease; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
-@keyframes pop { 40% { transform: scale(1.18); } 70% { transform: scale(0.96); } }
+.intro.xmas.wake .tree { animation: tree-pop 0.7s ease; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
+@keyframes tree-pop { 40% { transform: scale(1.18); } 70% { transform: scale(0.96); } }
 
 /* 手機設定「減少動態效果」的人：不飄雪、不晃動，文字照樣出現 */
 @media (prefers-reduced-motion: reduce) {
