@@ -237,6 +237,32 @@
     el.play().catch(() => {}); // 瀏覽器擋自動播放時就讓使用者自己按
   }
 
+  // 金屬框的星芒反光：隨機時間、隨機位置、隨機大小，閃一下就消失
+  function glint() {
+    setTimeout(glint, 250 + Math.random() * 750); // 每 0.25～1 秒閃一顆
+    if (document.hidden || !$("intro").hidden) return;
+    const card = document.querySelector(".card");
+    const frame = card.classList.contains("bare") ? document.querySelector(".result-panel") : card;
+    const w = frame.clientWidth, h = frame.clientHeight;
+    const EDGE = 2; // 邊框 4px 的正中間
+    let d = Math.random() * 2 * (w + h); // 沿著框走一圈，隨機挑一個點
+    let x, y;
+    if (d < w) { x = d; y = -EDGE; }
+    else if ((d -= w) < h) { x = w + EDGE; y = d; }
+    else if ((d -= h) < w) { x = d; y = h + EDGE; }
+    else { x = -EDGE; y = d - w; }
+    const s = document.createElement("span");
+    s.className = "glint";
+    s.setAttribute("aria-hidden", "true");
+    s.style.left = `${x}px`;
+    s.style.top = `${y}px`;
+    s.style.setProperty("--size", `${22 + Math.random() * 30}px`);
+    s.style.animationDuration = `${0.6 + Math.random() * 0.6}s`;
+    s.onanimationend = () => s.remove();
+    frame.appendChild(s);
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) glint();
+
   // 標題裡的 \n 就是換行
   quiz.title.split("\n").forEach((part, k) => {
     if (k) $("quiz-title").appendChild(document.createElement("br"));

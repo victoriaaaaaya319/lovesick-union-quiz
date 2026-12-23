@@ -278,7 +278,7 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 
 /* 結果頁：標語與照片直接放在桃紅背景上 */
 .card.bare .photo { position: relative; z-index: 2; margin-top: 8px; margin-bottom: -44px; }
-.result-panel { padding-top: 56px; }
+.result-panel { position: relative; padding-top: 56px; }
 .btn.restart-light { color: #fff; text-shadow: 0 1px 2px rgba(80, 0, 80, 0.5); }
 .btn.restart-light:hover { color: #fff; text-decoration: underline; }
 
@@ -388,4 +388,25 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
   #intro-snow span { top: auto; bottom: var(--y, 60%); animation: none; }
   .bed, .zzz, .intro.wake .bed { animation: none; }
   .intro.xmas .intro-lights, .tree, .intro.xmas.wake .tree { animation: none; }
+}
+
+/* ============ 金屬框的星芒反光 ============ */
+.glint {
+  position: absolute;
+  z-index: 3;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  pointer-events: none;
+  /* 橫、直兩道光芒加中間的亮點 */
+  background:
+    radial-gradient(closest-side, #fff 0%, rgba(255, 255, 255, 0.9) 45%, transparent 100%) center / 100% 9% no-repeat,
+    radial-gradient(closest-side, #fff 0%, rgba(255, 255, 255, 0.9) 45%, transparent 100%) center / 9% 100% no-repeat,
+    radial-gradient(closest-side, #fff 0%, #fff 35%, transparent 100%) center / 32% 32% no-repeat;
+  filter: drop-shadow(0 0 3px rgba(168, 110, 255, 0.95));
+  animation: glint 0.9s ease-in-out both;
+}
+@keyframes glint {
+  0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(20deg); }
 }
