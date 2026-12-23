@@ -73,7 +73,7 @@ window.QUIZ = {
       options: [
         { label: "樓上的好人", types: ["yu", "gu", "ko"] },
         { label: "家族排列", types: ["yu", "gu", "chuang"] },
-        { label: "草草戲劇節 第二幕 ACT II", types: ["yu", "gu", "chuang"] },
+        { label: "草草戲劇節 第二幕 ACT II", types: ["yu", "gu", "wu", "chuang"] },
         { label: "ONE NIGHT 如夢幻泡影", types: ["gu"] },
         { label: "小孩子才做選擇，我都愛啦", selectAll: true, exclusive: true },
         { label: "都沒看過", types: [], exclusive: true, popup: "明年我們會盯著你買票" },
