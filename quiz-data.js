@@ -28,7 +28,7 @@ window.QUIZ = {
   // 匿名統計：貼上 Apps Script 部署後的網址（https://script.google.com/macros/s/.../exec）；留空就不統計
   statsUrl: "",
   // 結果頁每個人都會看到的一段話（顯示在名字下面）
-  resultMessage: "很高興今年阮劇團癡情工會能與你相遇，\n祝你耶誕快樂、新年快樂、天天都快樂！",
+  resultMessage: "噓~這些語音訊息是專屬真金工友的，別外傳囉\n未來還想要獲得這些酷東東\n2027癡情工會等你入會",
 
   questions: [
     {

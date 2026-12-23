@@ -291,6 +291,8 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
   font-size: 15px;
   line-height: 1.7;
   white-space: pre-line;
+  word-break: keep-all; /* 手機放不下時只在標點後換行 */
+  overflow-wrap: anywhere;
   color: var(--ink);
 }
 
