@@ -307,8 +307,6 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
   gap: 36px;
   padding: 24px;
   overflow: hidden;
-  background: linear-gradient(180deg, #eef9ff 0%, #c9e9fb 55%, #9fd0ef 100%);
-  color: #1d4a73;
   text-align: center;
   cursor: pointer;
   outline: none;
@@ -318,16 +316,21 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 @keyframes intro-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes intro-out { from { opacity: 1; } to { opacity: 0; } }
 
-#intro-snow span {
-  position: absolute;
-  top: -48px;
-  animation: snow linear infinite;
+/* 清晨版：橘紅 → 粉 → 青 → 藍紫的漸層，白字加柔和的深藍陰影 */
+.intro.dawn {
+  background: linear-gradient(180deg,
+    #fd3d0c 0%, #fd6229 7%, #fea577 16%, #fbbba6 21%, #e6ccc0 26%, #c6d8d1 30%, #a2e1da 35%,
+    #48e9df 45%, #02e6e1 54%, #00d5ee 69%, #49c8f5 78%, #89c1fc 88%, #b7befe 100%);
 }
-@keyframes snow {
-  from { transform: translate(0, 0) rotate(0); }
-  50% { transform: translate(24px, 55vh) rotate(180deg); }
-  to { transform: translate(0, 112vh) rotate(360deg); }
+.intro.dawn .intro-lines p, .intro.dawn .intro-skip {
+  color: #fff;
+  /* 由近到遠疊幾層深藍陰影：字看得清楚，邊緣是柔的 */
+  text-shadow:
+    0 0 2px rgba(20, 48, 127, 0.85),
+    0 1px 5px rgba(20, 48, 127, 0.75),
+    0 2px 12px rgba(20, 48, 127, 0.6);
 }
+.intro.dawn .intro-lines p { letter-spacing: 1px; }
 
 .intro-lines { position: relative; }
 .intro-lines p {
@@ -340,7 +343,7 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 @keyframes line-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 .intro-art { display: none; }
-.intro.snow .intro-bed, .intro.xmas .intro-tree { display: block; }
+.intro.dawn .intro-bed, .intro.xmas .intro-tree { display: block; }
 .intro-bed { position: relative; font-size: clamp(88px, 26vw, 128px); line-height: 1; }
 .bed { display: inline-block; animation: breathe 2.4s ease-in-out infinite; }
 .zzz { position: absolute; top: -0.25em; right: -0.35em; font-size: 0.42em; animation: bob 2.4s ease-in-out infinite; transition: opacity 0.3s; }
@@ -378,16 +381,31 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 @keyframes twinkle { 50% { filter: brightness(1.5); opacity: 0.65; } }
 .intro-tree { position: relative; white-space: nowrap; line-height: 1; }
 .tree { display: inline-block; font-size: clamp(120px, 36vw, 180px); transform-origin: 50% 100%; animation: sway 3s ease-in-out infinite; }
+.intro.gift .intro-tree { display: none; }
+.intro.gift .intro-gift { display: block; }
+.present { display: inline-block; font-size: clamp(100px, 30vw, 150px); line-height: 1; animation: present-in 0.7s ease both; }
+.intro.xmas.gift .intro-lines p:last-child { font-size: clamp(20px, 6vw, 32px); }
+.intro.swap .intro-lines, .intro.swap .intro-art { opacity: 0; transition: opacity 0.3s; }
+/* 出現「你可以決定…」時：禮物搖一搖、發光 */
+.intro.gift.wake .present { animation: shake 0.5s ease 2; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
+@keyframes present-in { from { opacity: 0; transform: translateY(-40px) scale(0.6); } 70% { transform: translateY(0) scale(1.1); } to { opacity: 1; transform: none; } }
 @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
 /* 出現「今天是聖誕節」時：樹彈一下、發光 */
 .intro.xmas.wake .tree { animation: tree-pop 0.7s ease; filter: drop-shadow(0 0 22px rgba(255, 216, 77, 0.85)); }
 @keyframes tree-pop { 40% { transform: scale(1.18); } 70% { transform: scale(0.96); } }
 
-/* 手機設定「減少動態效果」的人：不飄雪、不晃動，文字照樣出現 */
+/* 行事曆版：淺粉底、紫字 */
+.intro.plan { background: var(--blush); color: var(--purple-dark); }
+.intro.plan .intro-plan { display: block; }
+.intro.plan .intro-lines p:last-child { color: var(--purple); font-size: clamp(22px, 6.6vw, 34px); }
+.intro.plan .intro-skip { color: #7a4f8a; }
+.calendar { display: inline-block; font-size: clamp(100px, 30vw, 150px); line-height: 1; animation: present-in 0.7s ease both; }
+.intro.plan.wake .calendar { animation: tree-pop 0.7s ease; }
+
+/* 手機設定「減少動態效果」的人：不晃動，文字照樣出現 */
 @media (prefers-reduced-motion: reduce) {
-  #intro-snow span { top: auto; bottom: var(--y, 60%); animation: none; }
   .bed, .zzz, .intro.wake .bed { animation: none; }
-  .intro.xmas .intro-lights, .tree, .intro.xmas.wake .tree { animation: none; }
+  .intro.xmas .intro-lights, .tree, .intro.xmas.wake .tree, .present, .intro.gift.wake .present, .calendar, .intro.plan.wake .calendar { animation: none; }
 }
 
 /* ============ 金屬框的星芒反光 ============ */
@@ -409,4 +427,14 @@ h2 { font-size: 21px; margin: 6px 0 8px; line-height: 1.5; }
 @keyframes glint {
   0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
   50% { opacity: 1; transform: scale(1) rotate(20deg); }
+}
+
+/* ============ 選項噴發 emoji ============ */
+.burst { position: fixed; inset: 0; z-index: 15; overflow: hidden; pointer-events: none; }
+.burst span { position: absolute; line-height: 1; margin: -0.5em 0 0 -0.5em; animation: burst 1.4s both; }
+@keyframes burst {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 0; animation-timing-function: cubic-bezier(0.1, 0.7, 0.4, 1); }
+  10% { opacity: 1; }
+  40% { transform: translate(calc(var(--x) * 0.7), var(--up)) rotate(calc(var(--turn) * 0.5)) scale(1); opacity: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  100% { transform: translate(var(--x), 60vh) rotate(var(--turn)) scale(1); opacity: 0.9; }
 }

@@ -1,6 +1,7 @@
 (function () {
   const quiz = window.QUIZ;
   const $ = (id) => document.getElementById(id);
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches; // 手機開了「減少動態效果」
   let answers = []; // 每題選到的選項物件陣列
   let played = new Set(); // 這一輪播過過場的題目
   let hideTimer;
@@ -28,11 +29,11 @@
     const { intro } = quiz.questions[i];
     if (!intro || played.has(i)) return renderQuestion(); // 按上一題再回來時不重播
     played.add(i);
-    playIntro(intro, renderQuestion);
+    playIntro([].concat(intro), renderQuestion);
   }
 
   // 過場動畫：文字一行一行出現，播完或點一下畫面就進題目
-  function playIntro({ theme, lines }, then) {
+  function playIntro([{ theme, lines }, ...rest], then) {
     const LINE_GAP = 1700; // 每行間隔（毫秒）
     const HOLD = 2200;     // 最後一行出現後停留多久
     const box = $("intro");
@@ -46,22 +47,9 @@
       p.style.animationDelay = `${500 + i * LINE_GAP}ms`;
       $("intro-lines").appendChild(p);
     });
-    $("intro-snow").innerHTML = "";
-    for (let i = 0; i < (theme === "snow" ? 22 : 0); i++) { // 只有下雪版會飄雪
-      const s = document.createElement("span");
-      const time = 5 + Math.random() * 6;
-      s.textContent = "❄️";
-      s.style.left = `${Math.random() * 100}%`;
-      s.style.setProperty("--y", `${Math.random() * 100}%`); // 減少動態效果時的固定位置
-      s.style.fontSize = `${14 + Math.random() * 22}px`;
-      s.style.opacity = 0.45 + Math.random() * 0.55;
-      s.style.animationDuration = `${time}s`;
-      s.style.animationDelay = `${-Math.random() * time}s`; // 負值：一開場就滿天雪
-      $("intro-snow").appendChild(s);
-    }
 
     clearTimeout(hideTimer); // 上一段過場還在淡出時，別讓它把這一段關掉
-    box.className = `intro ${theme}`;
+    box.className = theme === "gift" ? "intro xmas gift" : `intro ${theme}`; // 禮物版沿用聖誕背景
     box.hidden = false;
     box.focus();
 
@@ -74,6 +62,11 @@
       done = true;
       clearTimeout(wakeTimer);
       clearTimeout(endTimer);
+      if (rest.length) { // 還有下一段：背景不動，字和圖淡出後接著播
+        box.classList.add("swap");
+        setTimeout(() => playIntro(rest, then), 350);
+        return;
+      }
       then(); // 先在底下換成題目，再讓過場畫面淡出
       box.classList.add("leaving");
       hideTimer = setTimeout(() => { box.hidden = true; }, 600);
@@ -82,6 +75,28 @@
     const skip = () => { if (Date.now() - startedAt > 500) finish(); };
     box.onclick = skip;
     box.onkeydown = (e) => { if (["Enter", " ", "Escape"].includes(e.key)) { e.preventDefault(); skip(); } };
+  }
+
+  // 從選項噴出 emoji：先往上散開，再往下掉
+  function burst(from, emojis) {
+    const r = from.getBoundingClientRect();
+    const layer = document.createElement("div");
+    layer.className = "burst";
+    layer.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 26; i++) {
+      const s = document.createElement("span");
+      s.textContent = emojis[i % emojis.length];
+      s.style.left = `${r.left + r.width * (0.2 + Math.random() * 0.6)}px`;
+      s.style.top = `${r.top + r.height / 2}px`;
+      s.style.fontSize = `${24 + Math.random() * 26}px`;
+      s.style.setProperty("--x", `${(Math.random() - 0.5) * 340}px`);
+      s.style.setProperty("--up", `${-90 - Math.random() * 230}px`);
+      s.style.setProperty("--turn", `${(Math.random() - 0.5) * 540}deg`);
+      s.style.animationDuration = `${1.1 + Math.random() * 0.6}s`;
+      layer.appendChild(s);
+    }
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 1800);
   }
 
   function popup(text, then) {
@@ -148,7 +163,12 @@
           picked = [opt];
           refresh();
           answers.push(picked);
-          setTimeout(next, 220);
+          if (opt.burst && !reducedMotion) {
+            burst(b, opt.burst);
+            setTimeout(next, 900); // 先讓人看到噴發再換題
+          } else {
+            setTimeout(next, 220);
+          }
           return;
         }
         if (picked.includes(opt)) {
@@ -261,7 +281,7 @@
     s.onanimationend = () => s.remove();
     frame.appendChild(s);
   }
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) glint();
+  if (!reducedMotion) glint();
 
   // 標題裡的 \n 就是換行
   quiz.title.split("\n").forEach((part, k) => {
