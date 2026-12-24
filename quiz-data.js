@@ -26,7 +26,7 @@ window.QUIZ = {
   // 開始按鈕上的字
   startButton: "測測你的專屬癡情陪伴💜",
   // 匿名統計：貼上 Apps Script 部署後的網址（https://script.google.com/macros/s/.../exec）；留空就不統計
-  statsUrl: "",
+  statsUrl: "https://script.google.com/macros/s/AKfycbwtMDHslEoVBXpuVvumplHMqVLF4vrKYoizjIdZVFoNvW_kZ4WC_TR01mH8Q3CqLCvu_g/exec",
   // 結果頁統一的 CTA：每個人都看得到，放在行動員專屬小語（下面 results 裡的 message）後面
   // message 裡用 [ ] 包起來的部分不會被拆成兩行（顏文字用），畫面上不會出現 [ ]
   resultMessage: "噓~這些語音訊息是專屬真金工友的，別外傳囉\n未來還想要獲得這些酷東東\n2027癡情工會等你入會",
