@@ -22,7 +22,7 @@
 
 window.QUIZ = {
   title: "工友的耶誕節\n最佳陪伴是他？",
-  subtitle: "Merry Xmas~\nLonely Lonely Xmas？\nNo！阮劇團的行動員們來陪你度過\n5題交換你的專屬語音(｡･∀･)ﾉﾞ",
+  subtitle: "Merry Xmas~\nLonely Lonely Xmas？\nNo！阮劇團的行動員們來陪你度過\n5題交換你的專屬祝福(｡･∀･)ﾉﾞ",
   // 開始按鈕上的字
   startButton: "測測你的專屬癡情陪伴💜",
   // 匿名統計：貼上 Apps Script 部署後的網址（https://script.google.com/macros/s/.../exec）；留空就不統計
