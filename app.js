@@ -334,6 +334,7 @@
   }
   $("stats-note").hidden = !quiz.statsUrl;
   $("r-renew").textContent = quiz.renew.label;
+  $("r-renew").onclick = () => track("renew");
   if (quiz.renew.url) $("r-renew").href = quiz.renew.url;
   $("r-renew").hidden = !quiz.renew.url && location.hostname.endsWith("github.io");
   document.title = quiz.title.replace("\n", "");

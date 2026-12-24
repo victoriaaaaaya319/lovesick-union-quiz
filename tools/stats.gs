@@ -6,7 +6,7 @@
  */
 const LOG = "作答紀錄";
 const SUMMARY = "統計";
-const HEAD = ["編號", "開始時間", "完成時間", "Q1", "Q2", "Q3", "Q4", "Q5", "抽到誰", "按了下載"];
+const HEAD = ["編號", "開始時間", "完成時間", "Q1", "Q2", "Q3", "Q4", "Q5", "抽到誰", "按了下載", "按了續約"];
 const MAX_ROWS = 50000; // 防止被灌爆
 
 function setup() {
@@ -20,12 +20,13 @@ function setup() {
 
   const s = ss.getSheetByName(SUMMARY) || ss.insertSheet(SUMMARY, 0);
   s.clear();
-  s.getRange("A1:B5").setValues([
+  s.getRange("A1:B6").setValues([
     ["總覽", ""],
     ["開始人次", `=COUNTA('${LOG}'!A2:A)`],
     ["完成人次", `=COUNTA('${LOG}'!C2:C)`],
     ["完成率", '=IF(B2=0,"",B3/B2)'],
     ["按下載人次", `=COUNTA('${LOG}'!J2:J)`],
+    ["按續約人次", `=COUNTA('${LOG}'!K2:K)`],
   ]);
   s.getRange("B4").setNumberFormat("0.0%");
 
@@ -52,7 +53,7 @@ function setup() {
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return reply("bad"); }
-  if (!d || !/^[a-z0-9]{8,20}$/.test(d.id) || !["start", "finish", "download"].includes(d.event)) return reply("bad");
+  if (!d || !/^[a-z0-9]{8,20}$/.test(d.id) || !["start", "finish", "download", "renew"].includes(d.event)) return reply("bad");
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000); // 很多人同時送出時排隊寫入
@@ -71,6 +72,7 @@ function doPost(e) {
       sheet.getRange(row, 3, 1, 7).setValues([[new Date(), ...[0, 1, 2, 3, 4].map((i) => clean(a[i])), clean(d.result)]]);
     }
     if (d.event === "download") sheet.getRange(row, 10).setValue("是");
+    if (d.event === "renew") sheet.getRange(row, 11).setValue("是");
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
