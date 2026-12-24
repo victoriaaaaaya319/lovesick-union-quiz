@@ -31,7 +31,7 @@ window.QUIZ = {
   // message 裡用 [ ] 包起來的部分不會被拆成兩行（顏文字用），畫面上不會出現 [ ]
   resultMessage: "噓~這些語音訊息是專屬真金工友的，別外傳囉\n未來還想要獲得這些酷東東\n2027癡情工會等你入會",
   // 結果頁最下面的續約按鈕；url 還沒填時線上不會出現這顆按鈕，只有在自己電腦預覽才看得到
-  renew: { label: "2027 立即續約真金工友", url: "" },
+  renew: { label: "2027 立即續約真金工友", url: "https://s.no8.io/link/channels/RBE3uqEn3g" },
 
   questions: [
     {
